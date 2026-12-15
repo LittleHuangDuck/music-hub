@@ -1,14 +1,14 @@
 {
   "project": "音乐空间 Music Hub",
-  "version": "2.1.0",
-  "testedCommit": "6518f555b53c765c3fa026741315266f285a9152",
-  "testedAt": "2026-12-15T13:43:20.354Z",
-  "testedAtLocal": "2026-12-15 21:43:20 +08:00",
+  "version": "2.2.0",
+  "testedCommit": "60e680e097a4289161ca28710d1791a5185a052b",
+  "testedAt": "2026-12-15T14:08:09.255Z",
+  "testedAtLocal": "2026-12-15 22:08:09 +08:00",
   "url": "https://littlehuangduck.github.io/music-hub/",
   "result": "PASS",
   "summary": {
-    "scenarios": 23,
-    "passed": 23,
+    "scenarios": 29,
+    "passed": 29,
     "failed": 0,
     "jsErrors": 0,
     "httpFailures": 0
@@ -37,7 +37,12 @@
       "acceptance/shots/08-resources.png",
       "acceptance/shots/13-sleep-menu.png",
       "acceptance/shots/09-discover-mobile.png",
-      "acceptance/shots/11-lab-mobile.png"
+      "acceptance/shots/11-lab-mobile.png",
+      "acceptance/shots/14-oracle-desktop.png",
+      "acceptance/shots/15-oracle-prompt.png",
+      "acceptance/shots/16-oracle-playing.png",
+      "acceptance/shots/17-oracle-shelf.png",
+      "acceptance/shots/18-oracle-mobile.png"
     ]
   },
   "checks": [
@@ -365,12 +370,14 @@
       "status": "PASS",
       "actual": {
         "open": true,
-        "links": 5,
+        "links": 6,
+        "oracle": "一句话唱片",
         "overflowX": 0
       },
       "expected": {
         "open": true,
-        "links": 5,
+        "links": 6,
+        "oracle": "一句话唱片",
         "overflowX": 0
       }
     },
@@ -522,7 +529,7 @@
           "label": "15:00",
           "active": true,
           "menuHidden": true,
-          "sleepUntil": 1797343086317,
+          "sleepUntil": 1797344545125,
           "sleepMinutes": 15
         },
         "timerCancelled": {
@@ -561,6 +568,205 @@
           "active": false,
           "sleepUntil": 0
         }
+      }
+    },
+    {
+      "id": "24",
+      "name": "一句话唱片：入口与默认压片",
+      "status": "PASS",
+      "actual": {
+        "title": "《雨后的蓝色清晨》 · 一句话唱片 · 音乐空间",
+        "h1": "写一句话， / 压成一张唱片。",
+        "prompt": "雨后的蓝色清晨",
+        "variation": 0,
+        "seed": "80c6f4f7",
+        "issue": 4167,
+        "ready": true,
+        "busy": false,
+        "seedFormat": true,
+        "issueInRange": true,
+        "svg": true,
+        "tags": 5,
+        "enabledButtons": 5,
+        "overflowX": 0,
+        "stageWidth": 550,
+        "wavBytes": 5000272
+      },
+      "expected": {
+        "prompt": "雨后的蓝色清晨",
+        "variation": 0,
+        "ready": true,
+        "seedFormat": 8,
+        "tags": 5,
+        "enabledButtons": 5,
+        "overflowX": 0,
+        "wavBytes": "> 3MB"
+      }
+    },
+    {
+      "id": "25",
+      "name": "一句话唱片：同句同曲的确定性",
+      "status": "PASS",
+      "actual": {
+        "sameSeed": true,
+        "sameBpm": true,
+        "sameKey": true,
+        "sameIssue": true,
+        "samePeak": true,
+        "rmsDelta": 3.850379876046972e-10
+      },
+      "expected": {
+        "sameSeed": true,
+        "sameBpm": true,
+        "sameKey": true,
+        "sameIssue": true,
+        "samePeak": true,
+        "rmsDelta": "< 1e-6"
+      }
+    },
+    {
+      "id": "26",
+      "name": "一句话唱片：换版与文本驱动新曲",
+      "status": "PASS",
+      "actual": {
+        "rerollSamePrompt": true,
+        "rerollVariation": 1,
+        "rerollSeedChanged": true,
+        "prompt": "凌晨三点的便利店",
+        "variation": 0,
+        "seedChanged": true,
+        "title": "凌晨三点的便利店",
+        "wavName": "music-hub-凌晨三点的便利店-v01.wav",
+        "wavBytes": 3810284,
+        "tags": 5,
+        "svg": true
+      },
+      "expected": {
+        "rerollVariation": 1,
+        "prompt": "凌晨三点的便利店",
+        "variation": 0,
+        "title": "凌晨三点的便利店",
+        "tags": 5,
+        "wavName": "…-v01.wav",
+        "wavBytes": "> 3MB"
+      }
+    },
+    {
+      "id": "27",
+      "name": "一句话唱片：播放与暂停",
+      "status": "PASS",
+      "actual": {
+        "playing": {
+          "playing": true,
+          "audioState": "running",
+          "label": "❚❚ 暂停播放",
+          "stageClass": "oracle-stage is-playing",
+          "stageState": "ON AIR",
+          "vinylState": "running"
+        },
+        "paused": {
+          "playing": false,
+          "label": "▶ 播放唱片",
+          "stageState": "PAUSED"
+        }
+      },
+      "expected": {
+        "playing": {
+          "playing": true,
+          "audioState": "running",
+          "stageState": "ON AIR",
+          "vinylState": "running"
+        },
+        "paused": {
+          "playing": false,
+          "stageState": "PAUSED"
+        }
+      }
+    },
+    {
+      "id": "28",
+      "name": "一句话唱片：分享、下载与唱片架",
+      "status": "PASS",
+      "actual": {
+        "share": {
+          "shareUrl": "https://littlehuangduck.github.io/music-hub/oracle.html?p=%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E7%9A%84%E4%BE%BF%E5%88%A9%E5%BA%97",
+          "lastCopied": "https://littlehuangduck.github.io/music-hub/oracle.html?p=%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E7%9A%84%E4%BE%BF%E5%88%A9%E5%BA%97",
+          "clipboard": "https://littlehuangduck.github.io/music-hub/oracle.html?p=%E5%87%8C%E6%99%A8%E4%B8%89%E7%82%B9%E7%9A%84%E4%BE%BF%E5%88%A9%E5%BA%97",
+          "statusText": "分享链接已复制 · 同一句话永远得到同一张唱片"
+        },
+        "shareOk": true,
+        "download": {
+          "lastDownload": "music-hub-凌晨三点的便利店-v01.wav",
+          "wavName": "music-hub-凌晨三点的便利店-v01.wav",
+          "wavBytes": 3810284,
+          "statusText": "WAV 已生成（3.6 MB），开始下载"
+        },
+        "shelf": {
+          "saved": true,
+          "shelfCount": 1,
+          "pressed": "true",
+          "cards": 1,
+          "emptyHidden": true,
+          "stored": 1,
+          "prompt": "凌晨三点的便利店",
+          "variation": 0
+        },
+        "reload": {
+          "shelfCount": 1,
+          "cards": 1,
+          "saved": false
+        },
+        "shelfLoad": {
+          "prompt": "凌晨三点的便利店",
+          "variation": 0,
+          "title": "凌晨三点的便利店",
+          "saved": true
+        }
+      },
+      "expected": {
+        "share": "copied URL",
+        "download": "…-v01.wav · > 3MB",
+        "shelf": {
+          "saved": true,
+          "count": 1,
+          "stored": 1
+        },
+        "reload": {
+          "count": 1,
+          "saved": false
+        },
+        "shelfLoad": "saved prompt + variation"
+      }
+    },
+    {
+      "id": "29",
+      "name": "一句话唱片：移动端与深链",
+      "status": "PASS",
+      "actual": {
+        "prompt": "海边公路的日落",
+        "variation": 2,
+        "ready": true,
+        "title": "《海边公路的日落》 · 一句话唱片 · 音乐空间",
+        "overflowX": 0,
+        "stageWidth": 350,
+        "deckHeight": 218,
+        "labelWidth": 96,
+        "labelOverflow": false,
+        "tags": 5,
+        "viewportW": 390,
+        "actionsFit": true,
+        "actionCount": 5,
+        "actionRows": 2
+      },
+      "expected": {
+        "prompt": "海边公路的日落",
+        "variation": 2,
+        "overflowX": 0,
+        "stageWidthMax": 350,
+        "deckHeightMin": 190,
+        "labelOverflow": false,
+        "tags": 5,
+        "actionsFit": true
       }
     }
   ],

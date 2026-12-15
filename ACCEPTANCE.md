@@ -1,14 +1,14 @@
 # 验收报告 · 音乐空间 Music Hub
 
-**结论：23 / 23 项浏览器功能场景通过 · 0 个 JavaScript 错误 · 0 个失败的网络请求。**
+**结论：29 / 29 项浏览器功能场景通过 · 0 个 JavaScript 错误 · 0 个失败的网络请求。**
 
 | 项目 | 内容 |
 | --- | --- |
 | 被测线上地址 | <https://littlehuangduck.github.io/music-hub/> |
 | 公开验收页 | <https://littlehuangduck.github.io/music-hub/acceptance.html> |
-| 版本 | v2.1.0（GitHub Pages，main 分支根目录，HTTPS） |
-| 被测提交 | `6518f55`（v2.1.0 功能提交） |
-| 验收时间 | 2026-12-15 21:43（Asia/Shanghai） |
+| 版本 | v2.2.0（GitHub Pages，main 分支根目录，HTTPS） |
+| 被测提交 | `60e680e`（v2.2.0 一句话唱片功能提交） |
+| 验收时间 | 2026-12-15 22:08（Asia/Shanghai） |
 | 浏览器 | Microsoft Edge 159.0.0.0 headless，通过 CDP 执行真实点击与键盘事件 |
 | 视口 | 桌面 1440×1000；移动 390×844（DPR 2） |
 | 运行时 | Node.js v24.16.0 |
@@ -32,7 +32,7 @@
 | 13 | 文章弹窗 | 弹窗打开、标题正确、正文 6 段、阅读区可滚动、含复制链接按钮 | PASS |
 | 14 | 资源库 | 18 张资源卡，计数「显示 18 / 18 个资源」，横向溢出 0 | PASS |
 | 15 | 移动端首屏 | 390×844：横向溢出 0，Hero 49.14px，3 个频道 tab 不溢出，底栏宽 370px，定时按钮不溢出 | PASS |
-| 16 | 移动端菜单 | 点击展开、5 个导航链接、横向溢出 0 | PASS |
+| 16 | 移动端菜单 | 点击展开、6 个导航链接（含「一句话唱片」）、横向溢出 0 | PASS |
 | 17 | 移动端工坊 | 格子 26.625px、面板宽 350px、横向溢出 0 | PASS |
 | 18 | 移动端收藏页 | 收藏保留，1 张歌单卡、无空状态、横向溢出 0 | PASS |
 | 19 | 复制歌单文本 | 剪贴板收到 467 字符纯文本：标题、8 首曲目、来源与线上链接齐全 | PASS |
@@ -40,12 +40,18 @@
 | 21 | 搜索键盘导航 | `city` 结果初始高亮第 1 条；`↓` 到第 2 条文章并保持输入框焦点；`Enter` 打开文章、hash 为 `#/article/city-pop-dusk` | PASS |
 | 22 | 频道与音量记忆 | 切第 3 台、音量 0.35；刷新后 `stationIndex=2`、`volume=0.35`、界面显示「日落合成器」，引擎保持 `idle` 不自动出声 | PASS |
 | 23 | 睡眠定时 | 15 / 30 / 60 / 关闭 4 个选项；设 15 分钟后显示 `15:00` 并激活，取消恢复「定时」；快进 16 分钟后电台自动暂停、`playing=false`、本地定时记录清空 | PASS |
+| 24 | 一句话唱片：入口与默认压片 | 默认文案「雨后的蓝色清晨」自动压片：8 位种子、5 个标签、5 个按钮可用、SVG 封面已渲染、横向溢出 0，生成的 WAV 大于 3 MB | PASS |
+| 25 | 一句话唱片：同句同曲 | 同文案同版本号重新生成：种子、BPM、调式、编号与峰值一致，RMS 差小于 `1e-6` | PASS |
+| 26 | 一句话唱片：换版与改句 | 「换一版」版本号 +1；改成「凌晨三点的便利店」得到新种子、新封面、5 个标签，下载文件名带 `-v01.wav` | PASS |
+| 27 | 一句话唱片：播放与暂停 | 播放后 `playing=true`、`audioState=running`、压片台 `ON AIR`、黑胶旋转；暂停后 `playing=false`、状态 `PAUSED` | PASS |
+| 28 | 一句话唱片：分享、下载与唱片架 | 分享链接写入剪贴板；WAV 约 3.6 MB；唱片架写入 localStorage，刷新保留并可重新载入同一版 | PASS |
+| 29 | 一句话唱片：移动端与深链 | 390×844 深链 `?p=海边公路的日落&v=2` 恢复文案与版本号；压片台宽 350px、标签不溢出、5 个按钮均在视口内、横向溢出 0 | PASS |
 
 零错误守卫：`HTTP_FAILURES []`（无状态码 ≥ 400 的请求）· `JS_ERRORS []`（无异常、无 console.error、无 Log error）。
 
 ## 可视化验收
 
-公开验收页包含逐项结果、指标总览与 9 张精选线上实拍截图（测试共生成 13 张）：
+公开验收页包含逐项结果、指标总览与 14 张精选线上实拍截图（测试共生成 18 张）：
 
 **<https://littlehuangduck.github.io/music-hub/acceptance.html>**
 
@@ -58,6 +64,10 @@
 | ![睡眠定时](acceptance/shots/13-sleep-menu.png) | |
 | ![文章阅读](acceptance/shots/07-article-modal.png) | |
 | ![资源库](acceptance/shots/08-resources.png) | |
+| ![一句话唱片](acceptance/shots/14-oracle-desktop.png) | ![一句话唱片移动端](acceptance/shots/18-oracle-mobile.png) |
+| ![一句话唱片换句](acceptance/shots/15-oracle-prompt.png) | |
+| ![一句话唱片播放中](acceptance/shots/16-oracle-playing.png) | |
+| ![本地唱片架](acceptance/shots/17-oracle-shelf.png) | |
 
 ## 原始证据
 

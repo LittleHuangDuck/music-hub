@@ -145,9 +145,9 @@ else pass("无外部音频文件，全部声音由 Web Audio 实时生成");
 
 const oracle = read("assets/oracle.js");
 for (const method of ["generate", "play", "pause", "toggle", "reroll", "copyLink", "downloadWav", "save", "clearShelf", "deriveConfig", "getState"]) {
-  if (!oracle.includes(method + ",") && !oracle.includes(method + "\n")) fail(`oracle.js 缺少 OraclePress 方法：${method}`);
+  if (!oracle.includes(method + ",") && !oracle.includes(method + ":") && !oracle.includes(method + "\n")) fail(`oracle.js 缺少 OraclePress 方法：${method}`);
 }
-for (const marker of ["OfflineAudioContext", "window.OraclePress", "music-hub:oracle:shelf:v1"]) {
+for (const marker of ["OfflineAudioContext", "window.OraclePress", "music-hub:oracle-shelf:v1"]) {
   if (!oracle.includes(marker)) fail(`oracle.js 缺少关键实现：${marker}`);
 }
 pass("一句话唱片引擎检查通过（离线渲染、公开 API、本地唱片架）");

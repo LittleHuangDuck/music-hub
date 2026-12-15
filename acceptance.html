@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>验收报告 · 音乐空间 Music Hub</title>
-<meta name="description" content="音乐空间 Music Hub 线上网站验收报告：v2.1.0，23 项浏览器功能场景全部通过，0 个 JS 错误，0 个网络请求失败，附手机与桌面截图证据。">
+<meta name="description" content="音乐空间 Music Hub 线上网站验收报告：v2.2.0，29 项浏览器功能场景全部通过，0 个 JS 错误，0 个网络请求失败，附一句话唱片与手机、桌面截图证据。">
   <meta name="theme-color" content="#17130f">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
@@ -155,6 +155,7 @@
       </a>
       <nav class="accept-nav" aria-label="验收页导航">
         <a class="nav-link" href="index.html">体验网站</a>
+        <a class="nav-link" href="oracle.html">一句话唱片</a>
         <a class="nav-link is-active" href="acceptance.html" aria-current="page">验收报告</a>
         <a class="nav-link" href="https://github.com/LittleHuangDuck/music-hub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
@@ -175,7 +176,7 @@
           同时监听所有网络失败与 JavaScript 错误。
         </p>
         <div class="accept-metrics" aria-label="验收总览">
-          <div class="accept-metric"><strong>23/23</strong><span>浏览器功能场景通过</span></div>
+          <div class="accept-metric"><strong>29/29</strong><span>浏览器功能场景通过</span></div>
           <div class="accept-metric"><strong>0</strong><span>JavaScript 错误</span></div>
           <div class="accept-metric"><strong>0</strong><span>失败的网络请求</span></div>
           <div class="accept-metric"><strong>2</strong><span>视口：1440×1000 / 390×844</span></div>
@@ -187,9 +188,9 @@
           <h3>WHAT WAS TESTED / 被测对象</h3>
           <ul>
             <li>线上地址：<code>https://littlehuangduck.github.io/music-hub/</code></li>
-            <li>版本：v2.1.0，GitHub Pages，<code>main</code> 分支根目录发布，HTTPS 已开启</li>
-            <li>被测提交：<code>6518f55</code>（v2.1.0 功能提交）</li>
-            <li>最近一次实测时间：<code>2026-12-15 21:43（Asia/Shanghai）</code></li>
+            <li>版本：v2.2.0，GitHub Pages，<code>main</code> 分支根目录发布，HTTPS 已开启</li>
+            <li>被测提交：<code>60e680e</code>（v2.2.0 一句话唱片功能提交）</li>
+            <li>最近一次实测时间：<code>2026-12-15 22:08（Asia/Shanghai）</code></li>
             <li>公开仓库：<code>https://github.com/LittleHuangDuck/music-hub</code></li>
           </ul>
         </section>
@@ -208,7 +209,7 @@
         <div class="accept-section-head">
           <div>
             <span class="eyebrow">TEST MATRIX / 逐项结果</span>
-            <h2 id="checks-title">23 项功能场景，<br>23 项通过。</h2>
+            <h2 id="checks-title">29 项功能场景，<br>29 项通过。</h2>
           </div>
           <p>每一项都来自对线上页面的真实执行结果，而不是人工目测。原始输出见页面底部的运行日志。</p>
         </div>
@@ -229,7 +230,7 @@
           <article class="check-item"><span class="check-no">13</span><div class="check-body"><strong>文章阅读弹窗</strong><p>打开首篇文章：弹窗打开、标题正确，正文 6 段，阅读区可滚动</p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">14</span><div class="check-body"><strong>资源库</strong><p>18 张资源卡，计数「显示 18 / 18 个资源」，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">15</span><div class="check-body"><strong>移动端首屏</strong><p>390×844 下横向溢出 <code>0</code>；Hero 字号 49.14px；3 个频道 tab 不溢出；底栏宽 370px；页头为移动菜单按钮</p></div><span class="pass-tag">PASS</span></article>
-          <article class="check-item"><span class="check-no">16</span><div class="check-body"><strong>移动端抽屉菜单</strong><p>点击菜单按钮可展开，5 个导航链接，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">16</span><div class="check-body"><strong>移动端抽屉菜单</strong><p>点击菜单按钮可展开，6 个导航链接（含「一句话唱片」），横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">17</span><div class="check-body"><strong>移动端节拍工坊</strong><p>格子 26.625px、工坊面板宽 350px，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">18</span><div class="check-body"><strong>移动端收藏页</strong><p>收藏数据跨页面保留：显示 1 张歌单卡，空状态未出现，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">19</span><div class="check-body"><strong>复制歌单文本</strong><p>点击「复制歌单」：剪贴板收到 467 字符纯文本，包含标题「雨天，窗，和一杯冷掉的咖啡」、8 首曲目与线上链接</p></div><span class="pass-tag">PASS</span></article>
@@ -237,6 +238,12 @@
           <article class="check-item"><span class="check-no">21</span><div class="check-body"><strong>搜索键盘导航</strong><p>输入 <code>city</code> 后初始高亮第 1 条；真实按下 <code>↓</code> 移动到第 2 条文章且输入框保持焦点；按 <code>Enter</code> 关闭搜索并打开文章，地址变为 <code>#/article/city-pop-dusk</code></p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">22</span><div class="check-body"><strong>电台频道与音量记忆</strong><p>切到第 3 个频道并把音量设为 0.35，刷新后：<code>stationIndex=2</code>、<code>volume=0.35</code>，界面显示「日落合成器」；引擎保持 <code>mode=idle</code>，不自动出声</p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">23</span><div class="check-body"><strong>睡眠定时（设置 / 取消 / 到点暂停）</strong><p>打开菜单见 4 个选项；设 15 分钟后按钮显示 <code>15:00</code> 且激活，取消后恢复「定时」；再次设置并快进 16 分钟，电台自动暂停、<code>playing=false</code>，本地定时记录清空</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">24</span><div class="check-body"><strong>一句话唱片：入口与默认压片</strong><p>首页导航/移动菜单均可达；默认文案「雨后的蓝色清晨」自动压片：8 位种子、5 个标签、5 个按钮可用、SVG 封面已渲染、横向溢出 <code>0</code>，生成的 WAV 大于 3 MB</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">25</span><div class="check-body"><strong>一句话唱片：同句同曲的确定性</strong><p>同一句话 + 同一版本号重新生成：种子、BPM、调式、编号与峰值一致，两次渲染 RMS 差 &lt; <code>1e-6</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">26</span><div class="check-body"><strong>一句话唱片：换版与文本驱动新曲</strong><p>「换一版」保持文案并使版本号 +1；改成「凌晨三点的便利店」后生成新种子、新封面与 5 个标签，下载文件名带 <code>-v01.wav</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">27</span><div class="check-body"><strong>一句话唱片：播放与暂停</strong><p>点击「播放唱片」：<code>playing=true</code>、<code>audioState=running</code>、压片台 <code>ON AIR</code> 且黑胶旋转；暂停后 <code>playing=false</code>、状态变为 <code>PAUSED</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">28</span><div class="check-body"><strong>一句话唱片：分享、下载与唱片架</strong><p>「复制分享链接」写入带文案的绝对地址；下载 <code>music-hub-凌晨三点的便利店-v01.wav</code> 约 3.6 MB；放入唱片架后 <code>localStorage</code> 写入 1 条记录，刷新仍保留，可从唱片架重新载入同一版</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">29</span><div class="check-body"><strong>一句话唱片：移动端与深链</strong><p>390×844 直接打开 <code>oracle.html?p=海边公路的日落&amp;v=2</code>：恢复文案与版本号，标题同步，压片台宽 350px、标签宽 96px 不溢出，5 个按钮均在视口内，页面横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
         </div>
 
         <div class="accept-guard" aria-label="零错误守卫">
@@ -263,6 +270,11 @@
           <figure class="shot"><a href="acceptance/shots/08-resources.png" target="_blank" rel="noopener"><img src="acceptance/shots/08-resources.png" alt="资源库页面，18 个资源卡片与分类筛选" loading="lazy"></a><figcaption>资源库 · 18 个资源卡<span>1440 × 1000</span></figcaption></figure>
           <figure class="shot"><a href="acceptance/shots/09-discover-mobile.png" target="_blank" rel="noopener"><img src="acceptance/shots/09-discover-mobile.png" alt="移动端首页，单栏布局、无横向溢出" loading="lazy"></a><figcaption>移动端首屏 · 无横向溢出<span>390 × 844 @2x</span></figcaption></figure>
           <figure class="shot"><a href="acceptance/shots/11-lab-mobile.png" target="_blank" rel="noopener"><img src="acceptance/shots/11-lab-mobile.png" alt="移动端节拍工坊，四轨八步格子完整显示" loading="lazy"></a><figcaption>移动端节拍工坊 · 格子不挤压<span>390 × 844 @2x</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/14-oracle-desktop.png" target="_blank" rel="noopener"><img src="acceptance/shots/14-oracle-desktop.png" alt="一句话唱片桌面端，输入文字生成的封面与黑胶压片台" loading="lazy"></a><figcaption>一句话唱片 · 文字压成一张唱片<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/15-oracle-prompt.png" target="_blank" rel="noopener"><img src="acceptance/shots/15-oracle-prompt.png" alt="一句话唱片更换文案后的压片结果与标签" loading="lazy"></a><figcaption>一句话唱片 · 换一句，换一首<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/16-oracle-playing.png" target="_blank" rel="noopener"><img src="acceptance/shots/16-oracle-playing.png" alt="一句话唱片正在播放，黑胶旋转并显示实时频谱" loading="lazy"></a><figcaption>一句话唱片 · 播放中<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/17-oracle-shelf.png" target="_blank" rel="noopener"><img src="acceptance/shots/17-oracle-shelf.png" alt="一句话唱片的本地唱片架，保存了一张压片" loading="lazy"></a><figcaption>本地唱片架 · 保留最近 12 张<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/18-oracle-mobile.png" target="_blank" rel="noopener"><img src="acceptance/shots/18-oracle-mobile.png" alt="移动端一句话唱片深链页，压片台与新曲信息完整显示" loading="lazy"></a><figcaption>一句话唱片 · 移动端与深链<span>390 × 844 @2x</span></figcaption></figure>
         </div>
       </section>
 
@@ -288,7 +300,7 @@ node scripts/verify.mjs</code></pre>
           </div>
           <div class="repro-card">
             <h3>浏览器验收（线上地址）</h3>
-            <p>先以远程调试端口启动 Edge，再运行验收脚本；脚本会真实点击页面并打印 23 组断言与零错误守卫。</p>
+            <p>先以远程调试端口启动 Edge，再运行验收脚本；脚本会真实点击页面并打印 29 组断言与零错误守卫。</p>
             <pre><code># 1. 启动 Edge（端口 9223，可自行调整）
 msedge --headless=new --remote-debugging-port=9223 \
   --disable-gpu --mute-audio about:blank
@@ -328,13 +340,14 @@ node scripts/build-acceptance-report.mjs</code></pre>
         <a href="index.html#/articles">专栏</a>
         <a href="index.html#/resources">资源</a>
         <a href="index.html#/lab">工坊</a>
+        <a href="oracle.html">一句话唱片</a>
         <a href="acceptance.html">验收报告</a>
         <a href="https://github.com/LittleHuangDuck/music-hub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>© 2026 音乐空间 Music Hub · 由 DeepSeek Harness × LittleHuangDuck 从零搭建</span>
-      <span class="accept-footer-note">ACCEPTANCE REPORT · 23 / 23 PASS</span>
+      <span class="accept-footer-note">ACCEPTANCE REPORT · 29 / 29 PASS</span>
     </div>
   </footer>
 </body>
