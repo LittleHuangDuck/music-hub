@@ -23,9 +23,12 @@ const required = [
   "assets/app.js",
   "assets/audio.js",
   "assets/data.js",
+  "assets/oracle.css",
+  "assets/oracle.js",
   "assets/favicon.svg",
   "assets/og.png",
   "preview.png",
+  "oracle.html",
   "README.md",
   "CONTRIBUTING.md",
   "LICENSE",
@@ -47,7 +50,7 @@ for (const file of required) {
 }
 if (!failures.length) pass(`必需文件齐全（${required.length} 项）`);
 
-for (const file of ["assets/app.js", "assets/data.js", "assets/audio.js", "scripts/serve.mjs", "scripts/verify.mjs", "scripts/acceptance-live.mjs", "scripts/build-acceptance-report.mjs"]) {
+for (const file of ["assets/app.js", "assets/data.js", "assets/audio.js", "assets/oracle.js", "scripts/serve.mjs", "scripts/verify.mjs", "scripts/acceptance-live.mjs", "scripts/build-acceptance-report.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(root, file)], { stdio: "pipe" });
   } catch (error) {
@@ -57,7 +60,7 @@ for (const file of ["assets/app.js", "assets/data.js", "assets/audio.js", "scrip
 pass("JavaScript 语法检查通过");
 
 const html = read("index.html");
-for (const page of ["index.html", "acceptance.html"]) {
+for (const page of ["index.html", "oracle.html", "acceptance.html"]) {
   const markup = read(page);
   const references = new Set();
   for (const match of markup.matchAll(/(?:src|href)="([^"]+)"/g)) {
@@ -74,12 +77,12 @@ for (const page of ["index.html", "acceptance.html"]) {
 try {
   const report = JSON.parse(read("acceptance/report.json"));
   const summary = report.summary || {};
-  if (report.result !== "PASS" || summary.scenarios !== 23 || summary.passed !== 23 || summary.failed !== 0 || summary.jsErrors !== 0 || summary.httpFailures !== 0) {
-    fail("acceptance/report.json 的验收结果不是预期的 23/23 PASS、0 错误");
+  if (report.result !== "PASS" || summary.scenarios !== 29 || summary.passed !== 29 || summary.failed !== 0 || summary.jsErrors !== 0 || summary.httpFailures !== 0) {
+    fail("acceptance/report.json 的验收结果不是预期的 29/29 PASS、0 错误");
   } else {
     pass(`验收报告：${summary.passed}/${summary.scenarios} PASS，JS 错误 ${summary.jsErrors}，网络失败 ${summary.httpFailures}`);
   }
-  if (report.version !== "2.1.0") fail(`验收报告版本不是 v2.1.0：${report.version}`);
+  if (report.version !== "2.2.0") fail(`验收报告版本不是 v2.2.0：${report.version}`);
 } catch (error) {
   fail(`acceptance/report.json 无法解析：${error.message}`);
 }
@@ -90,8 +93,8 @@ if (!liveResultLine) {
 } else {
   try {
     const liveResult = JSON.parse(liveResultLine.slice("ACCEPTANCE_RESULT ".length));
-    if (liveResult.ok !== true || liveResult.scenarios !== 23 || liveResult.passed !== 23 || liveResult.jsErrors !== 0 || liveResult.httpFailures !== 0) {
-      fail("acceptance/live-run.log 的验收结果不是预期的 ok=true、23/23 场景、0 错误");
+    if (liveResult.ok !== true || liveResult.scenarios !== 29 || liveResult.passed !== 29 || liveResult.jsErrors !== 0 || liveResult.httpFailures !== 0) {
+      fail("acceptance/live-run.log 的验收结果不是预期的 ok=true、29/29 场景、0 错误");
     } else {
       pass(`线上验收日志：${liveResult.passed}/${liveResult.scenarios} 场景，ok=${liveResult.ok}`);
     }
@@ -100,9 +103,11 @@ if (!liveResultLine) {
   }
 }
 
-const css = read("assets/styles.css");
-if (/@import\s|url\(\s*["']?https?:/i.test(css)) fail("styles.css 不应依赖外部样式或远程图片");
-else pass("styles.css 无外部依赖");
+for (const sheet of ["assets/styles.css", "assets/oracle.css"]) {
+  const css = read(sheet);
+  if (/@import\s|url\(\s*["']?https?:/i.test(css)) fail(`${sheet} 不应依赖外部样式或远程图片`);
+  else pass(`${sheet} 无外部依赖`);
+}
 
 const sandbox = { window: {} };
 vm.runInNewContext(read("assets/data.js"), sandbox, { filename: "assets/data.js" });
@@ -138,11 +143,21 @@ for (const method of ["toggleRadio", "selectStation", "startLab", "stopLab", "se
 if (/<audio\b|<video\b|\.(mp3|wav|ogg|m4a)["']/i.test(html + engine)) fail("项目应只靠 Web Audio 实时合成，不应包含音频文件引用");
 else pass("无外部音频文件，全部声音由 Web Audio 实时生成");
 
-for (const page of ["index.html", "acceptance.html"]) {
-  if (!read(page).includes("v2.1.0")) fail(`${page} 未标注当前版本 v2.1.0`);
+const oracle = read("assets/oracle.js");
+for (const method of ["generate", "play", "pause", "toggle", "reroll", "copyLink", "downloadWav", "save", "clearShelf", "deriveConfig", "getState"]) {
+  if (!oracle.includes(method + ",") && !oracle.includes(method + "\n")) fail(`oracle.js 缺少 OraclePress 方法：${method}`);
+}
+for (const marker of ["OfflineAudioContext", "window.OraclePress", "music-hub:oracle:shelf:v1"]) {
+  if (!oracle.includes(marker)) fail(`oracle.js 缺少关键实现：${marker}`);
+}
+pass("一句话唱片引擎检查通过（离线渲染、公开 API、本地唱片架）");
+
+for (const page of ["index.html", "oracle.html", "acceptance.html"]) {
+  if (!read(page).includes("v2.2.0")) fail(`${page} 未标注当前版本 v2.2.0`);
 }
 if (!/User-agent:\s*\*/i.test(read("robots.txt")) || !read("robots.txt").includes("sitemap.xml")) fail("robots.txt 缺少规则或 sitemap 声明");
 if (!read("sitemap.xml").includes("https://littlehuangduck.github.io/music-hub/")) fail("sitemap.xml 未包含首页地址");
+if (!read("sitemap.xml").includes("https://littlehuangduck.github.io/music-hub/oracle.html")) fail("sitemap.xml 未包含一句话唱片地址");
 if (!read("404.html").includes("/music-hub/")) fail("404.html 缺少回首页链接");
 pass("站点周边检查通过（机器人协议、站点地图、404 页、版本号）");
 

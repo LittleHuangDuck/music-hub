@@ -22,7 +22,7 @@ const cdpBase = process.env.MUSIC_HUB_CDP || "http://127.0.0.1:9223";
 const outDir = process.env.MUSIC_HUB_SHOTS || path.join(os.tmpdir(), "music-hub-shots");
 fs.mkdirSync(outDir, { recursive: true });
 
-const SCENARIO_COUNT = 23;
+const SCENARIO_COUNT = 29;
 const checks = [];
 const errors = [];
 const failed = [];
@@ -99,6 +99,15 @@ const screenshot = async (name) => {
   const file = `${outDir}/${name}.png`;
   fs.writeFileSync(file, Buffer.from(shot.data, "base64"));
   return file;
+};
+const waitOracleReady = async (timeout = 16000) => {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    const state = await evaluate(`({ ready: window.OraclePress?.getState().ready === true, busy: window.OraclePress?.getState().busy === true })`);
+    if (state.ready && !state.busy) return;
+    await sleep(150);
+  }
+  throw new Error("OraclePress did not become ready in time");
 };
 
 /** 用 CDP 发送真实鼠标点击（会触发用户激活，适用于剪贴板等能力）。 */
@@ -543,6 +552,196 @@ record("23", "睡眠定时（设置 / 取消 / 到点暂停）",
   { set: { label: "15:00", active: true, menuHidden: true, sleepMinutes: 15 }, cancel: { label: "定时", active: false, sleepUntil: 0 }, expired: { radioPlaying: false, active: false, sleepUntil: 0 } });
 
 /* ---------------------------------------------------------------- */
+/* 24–28 一句话唱片（桌面）                                          */
+/* ---------------------------------------------------------------- */
+await clickSelector('a[href="oracle.html"]');
+await sleep(500);
+await waitOracleReady();
+const oracleEntry = await evaluate(`(() => {
+  const s = OraclePress.getState();
+  const stage = document.querySelector("#oracleStage").getBoundingClientRect();
+  return {
+    title: document.title,
+    h1: document.querySelector("h1")?.innerText,
+    prompt: s.prompt,
+    variation: s.variation,
+    seed: s.seed,
+    issue: s.issue,
+    ready: s.ready,
+    busy: s.busy,
+    seedFormat: /^[0-9a-f]{8}$/.test(s.seed || ""),
+    issueInRange: Number.isInteger(s.issue) && s.issue >= 1000 && s.issue <= 9999,
+    svg: !!document.querySelector("#oracleSleeve svg"),
+    tags: document.querySelectorAll(".oracle-tags .oracle-tag").length,
+    enabledButtons: [...document.querySelectorAll(".oracle-actions button")].filter((b) => !b.disabled).length,
+    overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    stageWidth: Math.round(stage.width),
+    wavBytes: s.wavInfo?.bytes || 0
+  };
+})()`);
+record("24", "一句话唱片：入口与默认压片",
+  oracleEntry.title.includes("一句话唱片") && oracleEntry.h1.includes("压成一张唱片") &&
+  oracleEntry.prompt === "雨后的蓝色清晨" && oracleEntry.variation === 0 && oracleEntry.ready === true && oracleEntry.busy === false &&
+  oracleEntry.seedFormat === true && oracleEntry.issueInRange === true && oracleEntry.svg === true && oracleEntry.tags === 5 &&
+  oracleEntry.enabledButtons === 5 && oracleEntry.overflowX === 0 && oracleEntry.stageWidth >= 500 && oracleEntry.wavBytes > 3000000,
+  { ...oracleEntry, h1: oracleEntry.h1.replace(/\n/g, " / ") },
+  { prompt: "雨后的蓝色清晨", variation: 0, ready: true, seedFormat: 8, tags: 5, enabledButtons: 5, overflowX: 0, wavBytes: "> 3MB" });
+await screenshot("14-oracle-desktop");
+
+const oracleA = await evaluate(`OraclePress.getState()`);
+await typeInto("#oraclePrompt", oracleA.prompt);
+await clickSelector("#oracleSubmit");
+await waitOracleReady();
+const oracleB = await evaluate(`OraclePress.getState()`);
+const oracleDeterminism = {
+  sameSeed: oracleA.seed === oracleB.seed,
+  sameBpm: oracleA.bpm === oracleB.bpm,
+  sameKey: oracleA.keyName === oracleB.keyName,
+  sameIssue: oracleA.issue === oracleB.issue,
+  samePeak: oracleA.peak === oracleB.peak,
+  rmsDelta: Math.abs(oracleA.rms - oracleB.rms)
+};
+record("25", "一句话唱片：同句同曲的确定性",
+  oracleDeterminism.sameSeed && oracleDeterminism.sameBpm && oracleDeterminism.sameKey && oracleDeterminism.sameIssue &&
+  oracleDeterminism.samePeak && oracleDeterminism.rmsDelta < 0.000001,
+  oracleDeterminism,
+  { sameSeed: true, sameBpm: true, sameKey: true, sameIssue: true, samePeak: true, rmsDelta: "< 1e-6" });
+
+const oracleBeforeReroll = oracleB;
+await clickSelector("#oracleReroll");
+await waitOracleReady();
+const oracleRerolled = await evaluate(`OraclePress.getState()`);
+await typeInto("#oraclePrompt", "凌晨三点的便利店");
+await clickSelector("#oracleSubmit");
+await waitOracleReady();
+const oracleChanged = await evaluate(`(() => {
+  const s = OraclePress.getState();
+  return {
+    state: s,
+    title: document.querySelector("#oracleTitle")?.textContent,
+    tags: document.querySelectorAll(".oracle-tags .oracle-tag").length,
+    svg: !!document.querySelector("#oracleSleeve svg")
+  };
+})()`);
+const oracleSwitch = {
+  rerollSamePrompt: oracleRerolled.prompt === oracleBeforeReroll.prompt,
+  rerollVariation: oracleRerolled.variation,
+  rerollSeedChanged: oracleRerolled.seed !== oracleBeforeReroll.seed,
+  prompt: oracleChanged.state.prompt,
+  variation: oracleChanged.state.variation,
+  seedChanged: oracleChanged.state.seed !== oracleRerolled.seed,
+  title: oracleChanged.title,
+  wavName: oracleChanged.state.wavInfo?.name || "",
+  wavBytes: oracleChanged.state.wavInfo?.bytes || 0,
+  tags: oracleChanged.tags,
+  svg: oracleChanged.svg
+};
+record("26", "一句话唱片：换版与文本驱动新曲",
+  oracleSwitch.rerollSamePrompt === true && oracleSwitch.rerollVariation === 1 && oracleSwitch.rerollSeedChanged === true &&
+  oracleSwitch.prompt === "凌晨三点的便利店" && oracleSwitch.variation === 0 && oracleSwitch.seedChanged === true &&
+  oracleSwitch.title === "凌晨三点的便利店" && oracleSwitch.tags === 5 && oracleSwitch.svg === true &&
+  oracleSwitch.wavName.includes("凌晨三点的便利店-v01.wav") && oracleSwitch.wavBytes > 3000000,
+  oracleSwitch,
+  { rerollVariation: 1, prompt: "凌晨三点的便利店", variation: 0, title: "凌晨三点的便利店", tags: 5, wavName: "…-v01.wav", wavBytes: "> 3MB" });
+await screenshot("15-oracle-prompt");
+
+await clickSelector("#oraclePlay");
+await sleep(900);
+const oraclePlaying = await evaluate(`(() => {
+  const s = OraclePress.getState();
+  const vinyl = document.querySelector("#oracleVinyl");
+  const stage = document.querySelector("#oracleStage");
+  return {
+    playing: s.playing,
+    audioState: s.audioState,
+    label: document.querySelector("#oraclePlay")?.innerText.replace(/\\s+/g, " "),
+    stageClass: stage.className,
+    stageState: document.querySelector("#stageState")?.textContent,
+    vinylState: getComputedStyle(vinyl).animationPlayState
+  };
+})()`);
+await screenshot("16-oracle-playing");
+await clickSelector("#oraclePlay");
+await sleep(400);
+const oraclePaused = await evaluate(`(() => {
+  const s = OraclePress.getState();
+  return {
+    playing: s.playing,
+    label: document.querySelector("#oraclePlay")?.innerText.replace(/\\s+/g, " "),
+    stageState: document.querySelector("#stageState")?.textContent
+  };
+})()`);
+record("27", "一句话唱片：播放与暂停",
+  oraclePlaying.playing === true && oraclePlaying.audioState === "running" && oraclePlaying.label.includes("暂停播放") &&
+  oraclePlaying.stageClass.includes("is-playing") && oraclePlaying.stageState === "ON AIR" && oraclePlaying.vinylState === "running" &&
+  oraclePaused.playing === false && oraclePaused.label.includes("播放唱片") && oraclePaused.stageState === "PAUSED",
+  { playing: oraclePlaying, paused: oraclePaused },
+  { playing: { playing: true, audioState: "running", stageState: "ON AIR", vinylState: "running" }, paused: { playing: false, stageState: "PAUSED" } });
+
+await installClipboardSpy();
+await clickSelector("#oracleCopy");
+await sleep(450);
+const oracleSaved = await evaluate(`(() => {
+  const s = OraclePress.getState();
+  return {
+    shareUrl: s.shareUrl,
+    lastCopied: s.lastCopied,
+    clipboard: window.__copied,
+    statusText: document.querySelector("#oracleStatus")?.textContent || ""
+  };
+})()`);
+const oracleShareOk = oracleSaved.shareUrl.includes("/oracle.html?p=") &&
+  oracleSaved.shareUrl === oracleSaved.lastCopied && oracleSaved.shareUrl === oracleSaved.clipboard &&
+  oracleSaved.statusText.includes("已复制");
+await clickSelector("#oracleDownload");
+await sleep(700);
+const oracleDownload = await evaluate(`(() => {
+  const s = OraclePress.getState();
+  return { lastDownload: s.lastDownload, wavName: s.wavInfo?.name || "", wavBytes: s.wavInfo?.bytes || 0, statusText: document.querySelector("#oracleStatus")?.textContent || "" };
+})()`);
+await clickSelector("#oracleSave");
+await sleep(350);
+const oracleShelf = await evaluate(`(() => {
+  const s = OraclePress.getState();
+  return {
+    saved: s.saved,
+    shelfCount: s.shelfCount,
+    pressed: document.querySelector("#oracleSave")?.getAttribute("aria-pressed"),
+    cards: document.querySelectorAll("#oracleShelf .oracle-shelf-card").length,
+    emptyHidden: document.querySelector("#oracleShelfEmpty")?.hidden,
+    stored: JSON.parse(localStorage.getItem("music-hub:oracle-shelf:v1") || "[]").length,
+    prompt: s.prompt,
+    variation: s.variation
+  };
+})()`);
+await evaluate(`document.querySelector("#oracleShelf").scrollIntoView({ block: "center", behavior: "instant" })`);
+await sleep(300);
+await screenshot("17-oracle-shelf");
+await navigate(base + "oracle.html");
+await waitOracleReady();
+const oracleReload = await evaluate(`(() => ({
+  shelfCount: OraclePress.getState().shelfCount,
+  cards: document.querySelectorAll("#oracleShelf .oracle-shelf-card").length,
+  saved: OraclePress.getState().saved
+}))()`);
+await clickSelector("#oracleShelf .oracle-shelf-open");
+await waitOracleReady();
+const oracleShelfLoad = await evaluate(`(() => {
+  const s = OraclePress.getState();
+  return { prompt: s.prompt, variation: s.variation, title: document.querySelector("#oracleTitle")?.textContent, saved: s.saved };
+})()`);
+record("28", "一句话唱片：分享、下载与唱片架",
+  oracleShareOk === true && oracleDownload.lastDownload.includes("凌晨三点的便利店-v01.wav") &&
+  oracleDownload.wavBytes > 3000000 && oracleDownload.statusText.includes("WAV 已生成") &&
+  oracleShelf.saved === true && oracleShelf.shelfCount === 1 && oracleShelf.pressed === "true" && oracleShelf.cards === 1 &&
+  oracleShelf.emptyHidden === true && oracleShelf.stored === 1 &&
+  oracleReload.shelfCount === 1 && oracleReload.cards === 1 && oracleReload.saved === false &&
+  oracleShelfLoad.prompt === oracleShelf.prompt && oracleShelfLoad.variation === oracleShelf.variation &&
+  oracleShelfLoad.title === oracleShelf.prompt && oracleShelfLoad.saved === true,
+  { share: oracleSaved, shareOk: oracleShareOk, download: oracleDownload, shelf: oracleShelf, reload: oracleReload, shelfLoad: oracleShelfLoad },
+  { share: "copied URL", download: "…-v01.wav · > 3MB", shelf: { saved: true, count: 1, stored: 1 }, reload: { count: 1, saved: false }, shelfLoad: "saved prompt + variation" });
+
+/* ---------------------------------------------------------------- */
 /* 15–18 移动端                                                      */
 /* ---------------------------------------------------------------- */
 await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -567,13 +766,14 @@ await clickSelector("#menuBtn");
 await sleep(350);
 const mobileMenu = await evaluate(`(() => ({
   open: !document.querySelector("#mobileMenu").hidden,
-  links: document.querySelectorAll("#mobileMenu [data-route]").length,
+  links: document.querySelectorAll("#mobileMenu .mobile-link").length,
+  oracle: document.querySelector('#mobileMenu a[href="oracle.html"]')?.textContent.trim() || "",
   overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth
 }))()`);
 record("16", "移动端抽屉菜单",
-  mobileMenu.open === true && mobileMenu.links === 5 && mobileMenu.overflowX === 0,
+  mobileMenu.open === true && mobileMenu.links === 6 && mobileMenu.oracle === "一句话唱片" && mobileMenu.overflowX === 0,
   mobileMenu,
-  { open: true, links: 5, overflowX: 0 });
+  { open: true, links: 6, oracle: "一句话唱片", overflowX: 0 });
 await screenshot("10-mobile-menu");
 await clickSelector("#menuBtn");
 await sleep(250);
@@ -603,6 +803,48 @@ record("18", "移动端收藏页",
   mobileSaved,
   { overflowX: 0, cards: 1, empty: false });
 await screenshot("12-saved-mobile");
+
+/* ---------------------------------------------------------------- */
+/* 29 一句话唱片（移动端 + 深链）                                     */
+/* ---------------------------------------------------------------- */
+await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+await navigate(base + "oracle.html?p=" + encodeURIComponent("海边公路的日落") + "&v=2");
+await waitOracleReady();
+const oracleMobile = await evaluate(`(() => {
+  const s = OraclePress.getState();
+  const stage = document.querySelector("#oracleStage").getBoundingClientRect();
+  const deck = document.querySelector("#oracleDeck").getBoundingClientRect();
+  const label = document.querySelector(".vinyl-label").getBoundingClientRect();
+  const labelTitle = document.querySelector(".vinyl-label strong");
+  const actions = [...document.querySelectorAll(".oracle-actions button")].map((b) => {
+    const r = b.getBoundingClientRect();
+    return { text: b.innerText.replace(/\\s+/g, " "), left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height };
+  });
+  return {
+    prompt: s.prompt,
+    variation: s.variation,
+    ready: s.ready,
+    title: document.title,
+    overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    stageWidth: Math.round(stage.width),
+    deckHeight: Math.round(deck.height),
+    labelWidth: Math.round(label.width),
+    labelOverflow: labelTitle.scrollWidth > labelTitle.clientWidth,
+    tags: document.querySelectorAll(".oracle-tags .oracle-tag").length,
+    viewportW: window.innerWidth,
+    actionsFit: actions.every((a) => a.left >= 0 && a.right <= window.innerWidth + 0.5 && a.width > 0 && a.height >= 36),
+    actionCount: actions.length,
+    actionRows: new Set(actions.map((a) => Math.round(a.top))).size
+  };
+})()`);
+record("29", "一句话唱片：移动端与深链",
+  oracleMobile.prompt === "海边公路的日落" && oracleMobile.variation === 2 && oracleMobile.ready === true &&
+  oracleMobile.title.includes("《海边公路的日落》") && oracleMobile.overflowX === 0 && oracleMobile.stageWidth <= 350.5 &&
+  oracleMobile.deckHeight >= 190 && oracleMobile.labelWidth >= 90 && oracleMobile.labelOverflow === false &&
+  oracleMobile.tags === 5 && oracleMobile.actionsFit === true && oracleMobile.actionCount === 5,
+  oracleMobile,
+  { prompt: "海边公路的日落", variation: 2, overflowX: 0, stageWidthMax: 350, deckHeightMin: 190, labelOverflow: false, tags: 5, actionsFit: true });
+await screenshot("18-oracle-mobile");
 
 const userAgent = await evaluate(`navigator.userAgent`);
 const pageVersion = await evaluate(`(() => {

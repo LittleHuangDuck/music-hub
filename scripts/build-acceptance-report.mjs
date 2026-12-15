@@ -38,10 +38,15 @@ const screenshotNames = [
   "13-sleep-menu",
   "09-discover-mobile",
   "11-lab-mobile",
+  "14-oracle-desktop",
+  "15-oracle-prompt",
+  "16-oracle-playing",
+  "17-oracle-shelf",
+  "18-oracle-mobile",
 ];
 const report = {
   project: "音乐空间 Music Hub",
-  version: (result.pageVersion || "v2.1.0").replace(/^v/, ""),
+  version: (result.pageVersion || "v2.2.0").replace(/^v/, ""),
   testedCommit: commit,
   testedAt: result.at,
   testedAtLocal,
