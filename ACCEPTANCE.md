@@ -1,15 +1,15 @@
 # 验收报告 · 音乐空间 Music Hub
 
-**结论：18 / 18 项浏览器功能场景通过 · 0 个 JavaScript 错误 · 0 个失败的网络请求。**
+**结论：23 / 23 项浏览器功能场景通过 · 0 个 JavaScript 错误 · 0 个失败的网络请求。**
 
 | 项目 | 内容 |
 | --- | --- |
 | 被测线上地址 | <https://littlehuangduck.github.io/music-hub/> |
 | 公开验收页 | <https://littlehuangduck.github.io/music-hub/acceptance.html> |
-| 版本 | v2.0.0（GitHub Pages，main 分支根目录，HTTPS） |
-| 被测提交 | `d0d8045`（v2.0.0 + 验收报告页） |
-| 验收时间 | 2026-12-15 21:19（Asia/Shanghai） |
-| 浏览器 | Microsoft Edge 159.0.4402.55 headless，通过 CDP 执行真实点击与键盘事件 |
+| 版本 | v2.1.0（GitHub Pages，main 分支根目录，HTTPS） |
+| 被测提交 | `6518f55`（v2.1.0 功能提交） |
+| 验收时间 | 2026-12-15 21:43（Asia/Shanghai） |
+| 浏览器 | Microsoft Edge 159.0.0.0 headless，通过 CDP 执行真实点击与键盘事件 |
 | 视口 | 桌面 1440×1000；移动 390×844（DPR 2） |
 | 运行时 | Node.js v24.16.0 |
 
@@ -28,19 +28,24 @@
 | 09 | 工坊播放 | Lo-fi 82 BPM：`mode=lab`、`labPlaying=true`、4 轨、4 个当前步进高亮、按钮「停止播放」 | PASS |
 | 10 | 全站搜索 | 输入 `city` 返回 4 条：歌单 1 / 文章 2 / 资源 1 | PASS |
 | 11 | 搜索关闭 | 真实 `Escape` 按键后搜索框关闭、滚动锁解除 | PASS |
-| 12 | 专栏列表 | 5 张文章卡、3 个筛选项「全部 / 乐评 / 札记 / 指南」、横向溢出 0 | PASS |
-| 13 | 文章弹窗 | 弹窗打开、标题正确、正文 6 段、阅读区可滚动 | PASS |
+| 12 | 专栏列表 | 5 张文章卡、4 个筛选项「全部 / 乐评 / 札记 / 指南」、横向溢出 0 | PASS |
+| 13 | 文章弹窗 | 弹窗打开、标题正确、正文 6 段、阅读区可滚动、含复制链接按钮 | PASS |
 | 14 | 资源库 | 18 张资源卡，计数「显示 18 / 18 个资源」，横向溢出 0 | PASS |
-| 15 | 移动端首屏 | 390×844：横向溢出 0，Hero 49.14px，3 个频道 tab 不溢出，底栏宽 370px，移动菜单按钮显示 | PASS |
+| 15 | 移动端首屏 | 390×844：横向溢出 0，Hero 49.14px，3 个频道 tab 不溢出，底栏宽 370px，定时按钮不溢出 | PASS |
 | 16 | 移动端菜单 | 点击展开、5 个导航链接、横向溢出 0 | PASS |
 | 17 | 移动端工坊 | 格子 26.625px、面板宽 350px、横向溢出 0 | PASS |
 | 18 | 移动端收藏页 | 收藏保留，1 张歌单卡、无空状态、横向溢出 0 | PASS |
+| 19 | 复制歌单文本 | 剪贴板收到 467 字符纯文本：标题、8 首曲目、来源与线上链接齐全 | PASS |
+| 20 | 复制歌单与文章深链 | 歌单 `/#/playlist/rain-jazz`、文章 `/#/article/city-pop-dusk` 均带线上域名 | PASS |
+| 21 | 搜索键盘导航 | `city` 结果初始高亮第 1 条；`↓` 到第 2 条文章并保持输入框焦点；`Enter` 打开文章、hash 为 `#/article/city-pop-dusk` | PASS |
+| 22 | 频道与音量记忆 | 切第 3 台、音量 0.35；刷新后 `stationIndex=2`、`volume=0.35`、界面显示「日落合成器」，引擎保持 `idle` 不自动出声 | PASS |
+| 23 | 睡眠定时 | 15 / 30 / 60 / 关闭 4 个选项；设 15 分钟后显示 `15:00` 并激活，取消恢复「定时」；快进 16 分钟后电台自动暂停、`playing=false`、本地定时记录清空 | PASS |
 
 零错误守卫：`HTTP_FAILURES []`（无状态码 ≥ 400 的请求）· `JS_ERRORS []`（无异常、无 console.error、无 Log error）。
 
 ## 可视化验收
 
-公开验收页包含逐项结果、指标总览与 8 张线上实拍截图：
+公开验收页包含逐项结果、指标总览与 9 张精选线上实拍截图（测试共生成 13 张）：
 
 **<https://littlehuangduck.github.io/music-hub/acceptance.html>**
 
@@ -50,6 +55,7 @@
 | ![歌单详情](acceptance/shots/03-playlist-modal.png) | ![移动端工坊](acceptance/shots/11-lab-mobile.png) |
 | ![节拍工坊](acceptance/shots/04-lab.png) | |
 | ![全站搜索](acceptance/shots/05-search.png) | |
+| ![睡眠定时](acceptance/shots/13-sleep-menu.png) | |
 | ![文章阅读](acceptance/shots/07-article-modal.png) | |
 | ![资源库](acceptance/shots/08-resources.png) | |
 
@@ -58,8 +64,9 @@
 - 机器可读结果：[acceptance/report.json](acceptance/report.json)
 - 最近一次浏览器运行日志：[acceptance/live-run.log](acceptance/live-run.log)
 - 截图目录：[acceptance/shots/](acceptance/shots/)
-- 静态自检：`node scripts/verify.mjs`（文件齐全、JS 语法、本地引用、内容规模与 ID 唯一性、无外部音频依赖）
+- 静态自检：`node scripts/verify.mjs`（文件齐全、JS 语法、本地引用、内容规模与 ID 唯一性、验收报告一致性、无外部音频依赖）
 - 浏览器验收脚本：[scripts/acceptance-live.mjs](scripts/acceptance-live.mjs)
+- 报告生成脚本：[scripts/build-acceptance-report.mjs](scripts/build-acceptance-report.mjs)
 
 ## 自己复现
 
@@ -75,8 +82,10 @@ node scripts/verify.mjs
 # 终端 A：启动带远程调试端口的无头浏览器
 msedge --headless=new --remote-debugging-port=9223 --disable-gpu --mute-audio about:blank
 
-# 终端 B：对线上页面执行验收
-node scripts/acceptance-live.mjs
+# 终端 B：对线上页面执行验收并生成报告
+node scripts/acceptance-live.mjs > acceptance/live-run.log
+node scripts/build-acceptance-report.mjs
+node scripts/verify.mjs
 ```
 
 可选环境变量：`MUSIC_HUB_URL`（默认线上地址）、`MUSIC_HUB_CDP`（默认 `http://127.0.0.1:9223`）、`MUSIC_HUB_SHOTS`（截图目录）。

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>验收报告 · 音乐空间 Music Hub</title>
-  <meta name="description" content="音乐空间 Music Hub 线上网站验收报告：18 项浏览器功能场景全部通过，0 个 JS 错误，0 个网络请求失败，附手机与桌面截图证据。">
+<meta name="description" content="音乐空间 Music Hub 线上网站验收报告：v2.1.0，23 项浏览器功能场景全部通过，0 个 JS 错误，0 个网络请求失败，附手机与桌面截图证据。">
   <meta name="theme-color" content="#17130f">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
@@ -175,7 +175,7 @@
           同时监听所有网络失败与 JavaScript 错误。
         </p>
         <div class="accept-metrics" aria-label="验收总览">
-          <div class="accept-metric"><strong>18/18</strong><span>浏览器功能场景通过</span></div>
+          <div class="accept-metric"><strong>23/23</strong><span>浏览器功能场景通过</span></div>
           <div class="accept-metric"><strong>0</strong><span>JavaScript 错误</span></div>
           <div class="accept-metric"><strong>0</strong><span>失败的网络请求</span></div>
           <div class="accept-metric"><strong>2</strong><span>视口：1440×1000 / 390×844</span></div>
@@ -187,16 +187,16 @@
           <h3>WHAT WAS TESTED / 被测对象</h3>
           <ul>
             <li>线上地址：<code>https://littlehuangduck.github.io/music-hub/</code></li>
-            <li>版本：v2.0.0，GitHub Pages，<code>main</code> 分支根目录发布，HTTPS 已开启</li>
-            <li>被测提交：<code>d0d8045</code>（v2.0.0 + 验收报告页）</li>
-            <li>最近一次实测时间：<code>2026-12-15 21:19（Asia/Shanghai）</code></li>
+            <li>版本：v2.1.0，GitHub Pages，<code>main</code> 分支根目录发布，HTTPS 已开启</li>
+            <li>被测提交：<code>6518f55</code>（v2.1.0 功能提交）</li>
+            <li>最近一次实测时间：<code>2026-12-15 21:43（Asia/Shanghai）</code></li>
             <li>公开仓库：<code>https://github.com/LittleHuangDuck/music-hub</code></li>
           </ul>
         </section>
         <section class="accept-card">
           <h3>ENVIRONMENT / 验收环境</h3>
           <ul>
-            <li>浏览器：Microsoft Edge 159.0.4402.55（headless，真实渲染引擎）</li>
+            <li>浏览器：Microsoft Edge 159.0.0.0（headless，真实渲染引擎）</li>
             <li>驱动方式：Chrome DevTools Protocol，真实点击 / 键盘事件 / 截图</li>
             <li>运行时：Node.js v24.16.0</li>
             <li>视口：桌面 1440×1000；移动端 390×844（DPR 2）</li>
@@ -208,7 +208,7 @@
         <div class="accept-section-head">
           <div>
             <span class="eyebrow">TEST MATRIX / 逐项结果</span>
-            <h2 id="checks-title">18 项功能场景，<br>18 项通过。</h2>
+            <h2 id="checks-title">23 项功能场景，<br>23 项通过。</h2>
           </div>
           <p>每一项都来自对线上页面的真实执行结果，而不是人工目测。原始输出见页面底部的运行日志。</p>
         </div>
@@ -225,13 +225,18 @@
           <article class="check-item"><span class="check-no">09</span><div class="check-body"><strong>节拍工坊播放</strong><p>选择 Lo-fi 并点格子后播放：<code>mode=lab</code>、<code>labPlaying=true</code>、<code>labBpm=82</code>；4 轨参与，4 个当前步进高亮，按钮变为「停止播放」</p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">10</span><div class="check-body"><strong>全站搜索</strong><p>打开搜索并输入 <code>city</code>：返回 4 条结果，分组为「歌单 · 1 / 文章 · 2 / 资源 · 1」</p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">11</span><div class="check-body"><strong>搜索框关闭</strong><p>真实按下 <code>Escape</code>：搜索弹窗 <code>open=false</code>，页面滚动锁解除</p></div><span class="pass-tag">PASS</span></article>
-          <article class="check-item"><span class="check-no">12</span><div class="check-body"><strong>专栏列表与筛选</strong><p>5 张文章卡；3 个筛选 chip「全部 / 乐评 / 札记 / 指南」；横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">12</span><div class="check-body"><strong>专栏列表与筛选</strong><p>5 张文章卡；4 个筛选 chip「全部 / 乐评 / 札记 / 指南」；横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">13</span><div class="check-body"><strong>文章阅读弹窗</strong><p>打开首篇文章：弹窗打开、标题正确，正文 6 段，阅读区可滚动</p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">14</span><div class="check-body"><strong>资源库</strong><p>18 张资源卡，计数「显示 18 / 18 个资源」，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">15</span><div class="check-body"><strong>移动端首屏</strong><p>390×844 下横向溢出 <code>0</code>；Hero 字号 49.14px；3 个频道 tab 不溢出；底栏宽 370px；页头为移动菜单按钮</p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">16</span><div class="check-body"><strong>移动端抽屉菜单</strong><p>点击菜单按钮可展开，5 个导航链接，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">17</span><div class="check-body"><strong>移动端节拍工坊</strong><p>格子 26.625px、工坊面板宽 350px，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
           <article class="check-item"><span class="check-no">18</span><div class="check-body"><strong>移动端收藏页</strong><p>收藏数据跨页面保留：显示 1 张歌单卡，空状态未出现，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">19</span><div class="check-body"><strong>复制歌单文本</strong><p>点击「复制歌单」：剪贴板收到 467 字符纯文本，包含标题「雨天，窗，和一杯冷掉的咖啡」、8 首曲目与线上链接</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">20</span><div class="check-body"><strong>复制歌单与文章深链</strong><p>歌单链接为 <code>/#/playlist/rain-jazz</code>，文章链接为 <code>/#/article/city-pop-dusk</code>，均带完整线上域名并写入剪贴板</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">21</span><div class="check-body"><strong>搜索键盘导航</strong><p>输入 <code>city</code> 后初始高亮第 1 条；真实按下 <code>↓</code> 移动到第 2 条文章且输入框保持焦点；按 <code>Enter</code> 关闭搜索并打开文章，地址变为 <code>#/article/city-pop-dusk</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">22</span><div class="check-body"><strong>电台频道与音量记忆</strong><p>切到第 3 个频道并把音量设为 0.35，刷新后：<code>stationIndex=2</code>、<code>volume=0.35</code>，界面显示「日落合成器」；引擎保持 <code>mode=idle</code>，不自动出声</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">23</span><div class="check-body"><strong>睡眠定时（设置 / 取消 / 到点暂停）</strong><p>打开菜单见 4 个选项；设 15 分钟后按钮显示 <code>15:00</code> 且激活，取消后恢复「定时」；再次设置并快进 16 分钟，电台自动暂停、<code>playing=false</code>，本地定时记录清空</p></div><span class="pass-tag">PASS</span></article>
         </div>
 
         <div class="accept-guard" aria-label="零错误守卫">
@@ -252,7 +257,8 @@
           <figure class="shot"><a href="acceptance/shots/02-radio-playing.png" target="_blank" rel="noopener"><img src="acceptance/shots/02-radio-playing.png" alt="桌面端音乐空间首页，电台正在播放深海低频并显示实时频谱" loading="lazy"></a><figcaption>电台播放中 · 桌面端<span>1440 × 1000</span></figcaption></figure>
           <figure class="shot"><a href="acceptance/shots/03-playlist-modal.png" target="_blank" rel="noopener"><img src="acceptance/shots/03-playlist-modal.png" alt="歌单详情弹窗，包含 8 首曲目与收藏按钮" loading="lazy"></a><figcaption>歌单详情弹窗 · 8 首曲目<span>1440 × 1000</span></figcaption></figure>
           <figure class="shot"><a href="acceptance/shots/04-lab.png" target="_blank" rel="noopener"><img src="acceptance/shots/04-lab.png" alt="四轨八步节拍工坊，Lo-fi 预设 82 BPM 正在播放" loading="lazy"></a><figcaption>节拍工坊 · Lo-fi 82 BPM 播放中<span>1440 × 1000</span></figcaption></figure>
-          <figure class="shot"><a href="acceptance/shots/05-search.png" target="_blank" rel="noopener"><img src="acceptance/shots/05-search.png" alt="全站搜索结果，关键词 city 返回歌单、文章、资源四组结果" loading="lazy"></a><figcaption>全站搜索 · city 返回 4 条<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/05-search.png" target="_blank" rel="noopener"><img src="acceptance/shots/05-search.png" alt="全站搜索结果，关键词 city 返回歌单、文章、资源三类共 4 条结果，第二条结果键盘高亮" loading="lazy"></a><figcaption>全站搜索 · 键盘高亮第 2 条<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/13-sleep-menu.png" target="_blank" rel="noopener"><img src="acceptance/shots/13-sleep-menu.png" alt="睡眠定时菜单与底部电台条上的 15 分钟倒计时" loading="lazy"></a><figcaption>睡眠定时 · 15 分钟倒计时<span>1440 × 1000</span></figcaption></figure>
           <figure class="shot"><a href="acceptance/shots/07-article-modal.png" target="_blank" rel="noopener"><img src="acceptance/shots/07-article-modal.png" alt="文章阅读弹窗，显示标题、作者与正文段落" loading="lazy"></a><figcaption>文章阅读弹窗 · 可滚动长文<span>1440 × 1000</span></figcaption></figure>
           <figure class="shot"><a href="acceptance/shots/08-resources.png" target="_blank" rel="noopener"><img src="acceptance/shots/08-resources.png" alt="资源库页面，18 个资源卡片与分类筛选" loading="lazy"></a><figcaption>资源库 · 18 个资源卡<span>1440 × 1000</span></figcaption></figure>
           <figure class="shot"><a href="acceptance/shots/09-discover-mobile.png" target="_blank" rel="noopener"><img src="acceptance/shots/09-discover-mobile.png" alt="移动端首页，单栏布局、无横向溢出" loading="lazy"></a><figcaption>移动端首屏 · 无横向溢出<span>390 × 844 @2x</span></figcaption></figure>
@@ -271,7 +277,7 @@
         <div class="repro-grid">
           <div class="repro-card">
             <h3>静态自检（零依赖）</h3>
-            <p>检查文件完整、JS 语法、本地资源引用、内容规模与 ID 唯一性，并确认没有外部音频依赖。</p>
+            <p>检查文件完整、JS 语法、本地资源引用、内容规模与 ID 唯一性、验收报告一致性，并确认没有外部音频依赖。</p>
             <pre><code>git clone https://github.com/LittleHuangDuck/music-hub.git
 cd music-hub
 node scripts/verify.mjs</code></pre>
@@ -282,13 +288,16 @@ node scripts/verify.mjs</code></pre>
           </div>
           <div class="repro-card">
             <h3>浏览器验收（线上地址）</h3>
-            <p>先以远程调试端口启动 Edge，再运行验收脚本；脚本会真实点击页面并打印 18 组状态与零错误守卫。</p>
+            <p>先以远程调试端口启动 Edge，再运行验收脚本；脚本会真实点击页面并打印 23 组断言与零错误守卫。</p>
             <pre><code># 1. 启动 Edge（端口 9223，可自行调整）
 msedge --headless=new --remote-debugging-port=9223 \
   --disable-gpu --mute-audio about:blank
 
 # 2. 运行浏览器验收
-node scripts/acceptance-live.mjs</code></pre>
+node scripts/acceptance-live.mjs
+
+# 3. 重新生成机器可读报告
+node scripts/build-acceptance-report.mjs</code></pre>
             <div class="repro-links">
               <a href="scripts/acceptance-live.mjs">查看验收脚本</a>
               <a href="acceptance/live-run.log">最近一次原始输出</a>
@@ -325,7 +334,7 @@ node scripts/acceptance-live.mjs</code></pre>
     </div>
     <div class="container footer-bottom">
       <span>© 2026 音乐空间 Music Hub · 由 DeepSeek Harness × LittleHuangDuck 从零搭建</span>
-      <span class="accept-footer-note">ACCEPTANCE REPORT · 18 / 18 PASS</span>
+      <span class="accept-footer-note">ACCEPTANCE REPORT · 23 / 23 PASS</span>
     </div>
   </footer>
 </body>

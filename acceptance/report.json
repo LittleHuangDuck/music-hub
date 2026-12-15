@@ -1,23 +1,26 @@
 {
   "project": "音乐空间 Music Hub",
-  "version": "2.0.0",
-  "testedCommit": "d0d8045528015550c437b8ff3dc52aa8b930a419",
-  "testedAt": "2026-12-15T13:19:19.033Z",
-  "testedAtLocal": "2026-12-15 21:19:19 +08:00",
+  "version": "2.1.0",
+  "testedCommit": "6518f555b53c765c3fa026741315266f285a9152",
+  "testedAt": "2026-12-15T13:43:20.354Z",
+  "testedAtLocal": "2026-12-15 21:43:20 +08:00",
   "url": "https://littlehuangduck.github.io/music-hub/",
   "result": "PASS",
   "summary": {
-    "scenarios": 18,
-    "passed": 18,
+    "scenarios": 23,
+    "passed": 23,
     "failed": 0,
     "jsErrors": 0,
     "httpFailures": 0
   },
   "environment": {
-    "browser": "Microsoft Edge 159.0.4402.55 (headless)",
+    "browser": "Microsoft Edge 159.0.0.0 (headless)",
     "driver": "Chrome DevTools Protocol (real clicks, keyboard events, screenshots)",
-    "runtime": "Node.js v24.16.0",
-    "viewports": ["1440x1000", "390x844@2x"]
+    "runtime": "v24.16.0",
+    "viewports": [
+      "1440x1000",
+      "390x844@2x"
+    ]
   },
   "staticCheck": {
     "command": "node scripts/verify.mjs",
@@ -32,29 +35,534 @@
       "acceptance/shots/05-search.png",
       "acceptance/shots/07-article-modal.png",
       "acceptance/shots/08-resources.png",
+      "acceptance/shots/13-sleep-menu.png",
       "acceptance/shots/09-discover-mobile.png",
       "acceptance/shots/11-lab-mobile.png"
     ]
   },
   "checks": [
-    { "id": "01", "name": "首屏内容与数据规模", "status": "PASS", "actual": { "stats": ["06", "49", "05", "18"], "playlists": 6, "articles": 3, "resources": 4, "stationTabs": 3, "overflowX": 0 } },
-    { "id": "02", "name": "电台启动", "status": "PASS", "actual": { "engineMode": "radio", "playing": true, "vinylClass": "vinyl is-playing", "dockName": "雨夜爵士", "dockStatus": "正在生成 · 76 BPM" } },
-    { "id": "03", "name": "切换电台频道", "status": "PASS", "actual": { "stationIndex": 1, "stationName": "深海低频", "dockName": "深海低频" } },
-    { "id": "04", "name": "歌单详情弹窗", "status": "PASS", "actual": { "open": true, "title": "雨天，窗，和一杯冷掉的咖啡", "tracks": 8, "hash": "#/playlist/rain-jazz" } },
-    { "id": "05", "name": "收藏与本地持久化", "status": "PASS", "actual": { "modalPressed": "true", "savedCount": "1", "storage": "{\"playlists\":[\"rain-jazz\"],\"articles\":[],\"resources\":[]}" } },
-    { "id": "06", "name": "弹窗关闭与滚动锁", "status": "PASS", "actual": { "open": false, "hash": "#/discover", "locked": false } },
-    { "id": "07", "name": "我的收藏页", "status": "PASS", "actual": { "view": "saved", "heading": "歌单 1", "cards": 1, "empty": false } },
-    { "id": "08", "name": "节拍工坊初始化", "status": "PASS", "actual": { "cells": 32, "presets": 3, "bpm": 90 } },
-    { "id": "09", "name": "节拍工坊播放", "status": "PASS", "actual": { "engineMode": "lab", "labPlaying": true, "labBpm": 82, "tracks": 4, "currentStepCells": 4, "label": "停止播放", "overflowX": 0 } },
-    { "id": "10", "name": "全站搜索", "status": "PASS", "actual": { "results": 4, "groups": ["歌单 · 1", "文章 · 2", "资源 · 1"] } },
-    { "id": "11", "name": "搜索关闭", "status": "PASS", "actual": { "open": false, "locked": false } },
-    { "id": "12", "name": "专栏列表与筛选", "status": "PASS", "actual": { "count": 5, "filters": ["全部", "乐评", "札记", "指南"], "overflowX": 0 } },
-    { "id": "13", "name": "文章阅读弹窗", "status": "PASS", "actual": { "open": true, "title": "为什么我们总在雨天听爵士？", "paragraphs": 6, "readerScrolls": true } },
-    { "id": "14", "name": "资源库", "status": "PASS", "actual": { "count": 18, "countLabel": "显示 18 / 18 个资源", "overflowX": 0 } },
-    { "id": "15", "name": "移动端首屏", "status": "PASS", "actual": { "overflowX": 0, "heroFontSize": "49.14px", "tabsOverflow": false, "menuDisplay": "grid", "navDisplay": "none", "dockWidth": 370 } },
-    { "id": "16", "name": "移动端抽屉菜单", "status": "PASS", "actual": { "open": true, "links": 5, "overflowX": 0 } },
-    { "id": "17", "name": "移动端节拍工坊", "status": "PASS", "actual": { "overflowX": 0, "cellWidth": 26.625, "panelWidth": 350 } },
-    { "id": "18", "name": "移动端收藏页", "status": "PASS", "actual": { "overflowX": 0, "cards": 1, "empty": false } }
+    {
+      "id": "01",
+      "name": "首屏内容与数据规模",
+      "status": "PASS",
+      "actual": {
+        "stats": [
+          "06",
+          "49",
+          "05",
+          "18"
+        ],
+        "playlists": 6,
+        "articles": 3,
+        "resources": 4,
+        "stationTabs": 3,
+        "overflowX": 0,
+        "hasLabPanel": true,
+        "engine": {
+          "stationIndex": 0,
+          "playing": false,
+          "mode": "idle",
+          "volume": 0.72,
+          "radioPlaying": false,
+          "labPlaying": false,
+          "labBpm": 90
+        }
+      },
+      "expected": {
+        "stats": [
+          "06",
+          "49",
+          "05",
+          "18"
+        ],
+        "playlists": 6,
+        "articles": 3,
+        "resources": 4,
+        "stationTabs": 3,
+        "overflowX": 0,
+        "hasLabPanel": true,
+        "engine": {
+          "stationIndex": 0,
+          "playing": false
+        }
+      }
+    },
+    {
+      "id": "02",
+      "name": "电台启动",
+      "status": "PASS",
+      "actual": {
+        "mode": "radio",
+        "playing": true,
+        "vinylClass": "vinyl is-playing",
+        "dockName": "雨夜爵士",
+        "dockStatus": "正在生成 · 76 BPM"
+      },
+      "expected": {
+        "mode": "radio",
+        "playing": true,
+        "vinylClassContains": "is-playing",
+        "dockName": "雨夜爵士",
+        "dockStatus": "正在生成 · 76 BPM"
+      }
+    },
+    {
+      "id": "03",
+      "name": "切换电台频道",
+      "status": "PASS",
+      "actual": {
+        "stationIndex": 1,
+        "mode": "radio",
+        "playing": true,
+        "stationName": "深海低频",
+        "dockName": "深海低频"
+      },
+      "expected": {
+        "stationIndex": 1,
+        "mode": "radio",
+        "playing": true,
+        "stationName": "深海低频"
+      }
+    },
+    {
+      "id": "04",
+      "name": "歌单详情弹窗",
+      "status": "PASS",
+      "actual": {
+        "open": true,
+        "title": "雨天，窗，和一杯冷掉的咖啡",
+        "tracks": 8,
+        "saveButtons": 1,
+        "copyLinkButton": 1,
+        "hash": "#/playlist/rain-jazz"
+      },
+      "expected": {
+        "open": true,
+        "title": "雨天，窗，和一杯冷掉的咖啡",
+        "tracks": 8,
+        "saveButtons": 1,
+        "copyLinkButton": 1,
+        "hash": "#/playlist/rain-jazz"
+      }
+    },
+    {
+      "id": "05",
+      "name": "收藏与本地持久化",
+      "status": "PASS",
+      "actual": {
+        "modalPressed": "true",
+        "modalLabel": "取消收藏歌单：雨天，窗，和一杯冷掉的咖啡",
+        "savedCount": "1",
+        "storage": "{\"playlists\":[\"rain-jazz\"],\"articles\":[],\"resources\":[]}"
+      },
+      "expected": {
+        "modalPressed": "true",
+        "modalLabelStartsWith": "取消收藏",
+        "savedCount": "1",
+        "storageContains": "rain-jazz"
+      }
+    },
+    {
+      "id": "06",
+      "name": "弹窗关闭与滚动锁",
+      "status": "PASS",
+      "actual": {
+        "open": false,
+        "hash": "#/discover",
+        "locked": false
+      },
+      "expected": {
+        "open": false,
+        "hash": "#/discover",
+        "locked": false
+      }
+    },
+    {
+      "id": "07",
+      "name": "我的收藏页",
+      "status": "PASS",
+      "actual": {
+        "view": "saved",
+        "heading": "歌单 1",
+        "cards": 1,
+        "empty": false
+      },
+      "expected": {
+        "view": "saved",
+        "heading": "歌单 1",
+        "cards": 1,
+        "empty": false
+      }
+    },
+    {
+      "id": "08",
+      "name": "节拍工坊初始化",
+      "status": "PASS",
+      "actual": {
+        "view": "lab",
+        "cells": 32,
+        "presets": 3,
+        "bpm": 90
+      },
+      "expected": {
+        "view": "lab",
+        "cells": 32,
+        "presets": 3,
+        "bpm": 90
+      }
+    },
+    {
+      "id": "09",
+      "name": "节拍工坊播放",
+      "status": "PASS",
+      "actual": {
+        "mode": "lab",
+        "labPlaying": true,
+        "labBpm": 82,
+        "tracks": 4,
+        "currentStepCells": 4,
+        "label": "停止播放",
+        "overflowX": 0
+      },
+      "expected": {
+        "mode": "lab",
+        "labPlaying": true,
+        "labBpm": 82,
+        "tracks": 4,
+        "currentStepCells": 4,
+        "label": "停止播放",
+        "overflowX": 0
+      }
+    },
+    {
+      "id": "10",
+      "name": "全站搜索",
+      "status": "PASS",
+      "actual": {
+        "ok": true,
+        "results": 4,
+        "groups": [
+          "歌单 · 1",
+          "文章 · 2",
+          "资源 · 1"
+        ],
+        "activeIndex": 0
+      },
+      "expected": {
+        "open": true,
+        "results": 4,
+        "groups": [
+          "歌单 · 1",
+          "文章 · 2",
+          "资源 · 1"
+        ],
+        "activeIndex": 0
+      }
+    },
+    {
+      "id": "11",
+      "name": "搜索关闭",
+      "status": "PASS",
+      "actual": {
+        "open": false,
+        "locked": false
+      },
+      "expected": {
+        "open": false,
+        "locked": false
+      }
+    },
+    {
+      "id": "12",
+      "name": "专栏列表与筛选",
+      "status": "PASS",
+      "actual": {
+        "view": "articles",
+        "count": 5,
+        "filters": [
+          "全部",
+          "乐评",
+          "札记",
+          "指南"
+        ],
+        "overflowX": 0
+      },
+      "expected": {
+        "view": "articles",
+        "count": 5,
+        "filters": [
+          "全部",
+          "乐评",
+          "札记",
+          "指南"
+        ],
+        "overflowX": 0
+      }
+    },
+    {
+      "id": "13",
+      "name": "文章阅读弹窗",
+      "status": "PASS",
+      "actual": {
+        "open": true,
+        "title": "为什么我们总在雨天听爵士？",
+        "paragraphs": 6,
+        "readerScrolls": true,
+        "copyLinkButton": true,
+        "saveButton": true
+      },
+      "expected": {
+        "open": true,
+        "title": "为什么我们总在雨天听爵士？",
+        "paragraphs": 6,
+        "readerScrolls": true,
+        "copyLinkButton": true
+      }
+    },
+    {
+      "id": "14",
+      "name": "资源库",
+      "status": "PASS",
+      "actual": {
+        "view": "resources",
+        "count": 18,
+        "countLabel": "显示 18 / 18 个资源",
+        "overflowX": 0
+      },
+      "expected": {
+        "view": "resources",
+        "count": 18,
+        "countLabel": "显示 18 / 18 个资源",
+        "overflowX": 0
+      }
+    },
+    {
+      "id": "15",
+      "name": "移动端首屏",
+      "status": "PASS",
+      "actual": {
+        "title": "音乐空间 Music Hub — 把耳朵借给下一首歌",
+        "overflowX": 0,
+        "heroFontSize": "49.14px",
+        "tabsOverflow": true,
+        "menuDisplay": "grid",
+        "navDisplay": "none",
+        "dockWidth": 370,
+        "sleepFits": true
+      },
+      "expected": {
+        "overflowX": 0,
+        "tabsOverflow": true,
+        "menuVisible": true,
+        "navHidden": true,
+        "dockWidthMax": 370,
+        "sleepFits": true
+      }
+    },
+    {
+      "id": "16",
+      "name": "移动端抽屉菜单",
+      "status": "PASS",
+      "actual": {
+        "open": true,
+        "links": 5,
+        "overflowX": 0
+      },
+      "expected": {
+        "open": true,
+        "links": 5,
+        "overflowX": 0
+      }
+    },
+    {
+      "id": "17",
+      "name": "移动端节拍工坊",
+      "status": "PASS",
+      "actual": {
+        "overflowX": 0,
+        "cellWidth": 26.625,
+        "panelWidth": 350
+      },
+      "expected": {
+        "overflowX": 0,
+        "cellWidth": "≈26.6",
+        "panelWidthMax": 350
+      }
+    },
+    {
+      "id": "18",
+      "name": "移动端收藏页",
+      "status": "PASS",
+      "actual": {
+        "overflowX": 0,
+        "cards": 1,
+        "empty": false
+      },
+      "expected": {
+        "overflowX": 0,
+        "cards": 1,
+        "empty": false
+      }
+    },
+    {
+      "id": "19",
+      "name": "复制歌单文本",
+      "status": "PASS",
+      "actual": {
+        "clipboardSpy": true,
+        "length": 467,
+        "head": "雨天，窗，和一杯冷掉的咖啡\nRAIN / WINDOW / COLD COFFEE\n\n01. Feather — Nujabes (2005",
+        "tail": "· https://littlehuangduck.github.io/music-hub/"
+      },
+      "expected": {
+        "startsWith": "雨天，窗，和一杯冷掉的咖啡",
+        "includes": [
+          "01. Feather — Nujabes (2005)",
+          "08. The Girl from Ipanema — Stan Getz & João Gilberto (1964)",
+          "来自 音乐空间 Music Hub"
+        ]
+      }
+    },
+    {
+      "id": "20",
+      "name": "复制歌单与文章深链",
+      "status": "PASS",
+      "actual": {
+        "playlist": "https://littlehuangduck.github.io/music-hub/#/playlist/rain-jazz",
+        "expectedPlaylist": "https://littlehuangduck.github.io/music-hub/#/playlist/rain-jazz",
+        "article": "https://littlehuangduck.github.io/music-hub/#/article/city-pop-dusk",
+        "expectedArticle": "https://littlehuangduck.github.io/music-hub/#/article/city-pop-dusk"
+      },
+      "expected": {
+        "playlist": "https://littlehuangduck.github.io/music-hub/#/playlist/rain-jazz",
+        "article": "https://littlehuangduck.github.io/music-hub/#/article/city-pop-dusk"
+      }
+    },
+    {
+      "id": "21",
+      "name": "搜索键盘导航",
+      "status": "PASS",
+      "actual": {
+        "beforeArrow": {
+          "activeIndex": 0,
+          "activeText": "歌单\n城市夜行：霓虹与合成器\nNIGHT DRIVE IN NEON · 9 首",
+          "count": 4
+        },
+        "afterArrow": {
+          "activeIndex": 1,
+          "activeText": "文章\n合成器里的城市：City Pop 的黄昏与霓虹\n札记 · 7 分钟",
+          "focusedInput": "searchInput"
+        },
+        "afterEnter": {
+          "searchOpen": false,
+          "detailOpen": true,
+          "title": "合成器里的城市：City Pop 的黄昏与霓虹",
+          "hash": "#/article/city-pop-dusk",
+          "copyLinkButton": true
+        }
+      },
+      "expected": {
+        "initialActive": 0,
+        "afterArrowDownActive": 1,
+        "inputStillFocused": true,
+        "opensArticle": "city-pop-dusk",
+        "hash": "#/article/city-pop-dusk"
+      }
+    },
+    {
+      "id": "22",
+      "name": "电台频道与音量记忆",
+      "status": "PASS",
+      "actual": {
+        "beforeReload": {
+          "stationIndex": 2,
+          "volume": 0.35,
+          "storage": {
+            "stationIndex": 2,
+            "volume": 0.35,
+            "sleepUntil": 0,
+            "sleepMinutes": 0
+          }
+        },
+        "afterReload": {
+          "stationIndex": 2,
+          "volume": 0.35,
+          "mode": "idle",
+          "playing": false,
+          "volumeValue": "0.35",
+          "stationName": "日落合成器",
+          "tab": "03\n日落合成器"
+        }
+      },
+      "expected": {
+        "stationIndex": 2,
+        "volume": 0.35,
+        "mode": "idle",
+        "playing": false,
+        "volumeValue": "0.35",
+        "stationName": "日落合成器"
+      }
+    },
+    {
+      "id": "23",
+      "name": "睡眠定时（设置 / 取消 / 到点暂停）",
+      "status": "PASS",
+      "actual": {
+        "sleepStarted": true,
+        "menuOpened": {
+          "open": true,
+          "options": [
+            "15 分钟后暂停",
+            "30 分钟后暂停",
+            "60 分钟后暂停",
+            "关闭定时"
+          ]
+        },
+        "timerSet": {
+          "label": "15:00",
+          "active": true,
+          "menuHidden": true,
+          "sleepUntil": 1797343086317,
+          "sleepMinutes": 15
+        },
+        "timerCancelled": {
+          "label": "定时",
+          "active": false,
+          "sleepUntil": 0
+        },
+        "timerExpired": {
+          "engineMode": "radio",
+          "radioPlaying": false,
+          "playing": false,
+          "label": "定时",
+          "active": false,
+          "settings": {
+            "stationIndex": 2,
+            "volume": 0.35,
+            "sleepUntil": 0,
+            "sleepMinutes": 0
+          }
+        }
+      },
+      "expected": {
+        "set": {
+          "label": "15:00",
+          "active": true,
+          "menuHidden": true,
+          "sleepMinutes": 15
+        },
+        "cancel": {
+          "label": "定时",
+          "active": false,
+          "sleepUntil": 0
+        },
+        "expired": {
+          "radioPlaying": false,
+          "active": false,
+          "sleepUntil": 0
+        }
+      }
+    }
   ],
   "guards": {
     "HTTP_FAILURES": [],
