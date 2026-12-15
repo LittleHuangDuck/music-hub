@@ -2,5 +2,6 @@
 Thumbs.db
 node_modules/
 *.log
+!acceptance/live-run.log
 .idea/
 .vscode/

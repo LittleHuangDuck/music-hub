@@ -78,6 +78,22 @@ try {
   fail(`acceptance/report.json 无法解析：${error.message}`);
 }
 
+const liveResultLine = read("acceptance/live-run.log").split(/\r?\n/).find((line) => line.startsWith("ACCEPTANCE_RESULT "));
+if (!liveResultLine) {
+  fail("acceptance/live-run.log 缺少 ACCEPTANCE_RESULT 结尾行");
+} else {
+  try {
+    const liveResult = JSON.parse(liveResultLine.slice("ACCEPTANCE_RESULT ".length));
+    if (liveResult.ok !== true || liveResult.scenarios !== 18 || liveResult.jsErrors !== 0 || liveResult.httpFailures !== 0) {
+      fail("acceptance/live-run.log 的验收结果不是预期的 ok=true、18 场景、0 错误");
+    } else {
+      pass(`线上验收日志：${liveResult.scenarios}/18 场景，ok=${liveResult.ok}`);
+    }
+  } catch (error) {
+    fail(`acceptance/live-run.log 结尾行无法解析：${error.message}`);
+  }
+}
+
 const css = read("assets/styles.css");
 if (/@import\s|url\(\s*["']?https?:/i.test(css)) fail("styles.css 不应依赖外部样式或远程图片");
 else pass("styles.css 无外部依赖");
