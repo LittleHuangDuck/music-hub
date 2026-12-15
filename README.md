@@ -4,7 +4,7 @@
 
 一个不追热点的音乐社区：6 张编辑歌单、49 首私藏曲目、5 篇长读、18 个精选资源，还有一间在浏览器里实时生成声音的合成器电台和八步节拍工坊。
 
-**[在线体验 →](https://littlehuangduck.github.io/music-hub/)** · **[提交建议](https://github.com/LittleHuangDuck/music-hub/issues)** · **[贡献指南](CONTRIBUTING.md)**
+**[在线体验 →](https://littlehuangduck.github.io/music-hub/)** · **[验收报告（18/18 通过）](https://littlehuangduck.github.io/music-hub/acceptance.html)** · **[提交建议](https://github.com/LittleHuangDuck/music-hub/issues)** · **[贡献指南](CONTRIBUTING.md)**
 
 ![音乐空间首页预览](preview.png)
 
@@ -52,6 +52,18 @@ node scripts/verify.mjs
 
 脚本会检查本地资源引用、JavaScript 语法、内容规模与 ID 唯一性，并确认项目没有引用任何外部音频文件。
 
+## 验收
+
+验收报告公开在 [littlehuangduck.github.io/music-hub/acceptance.html](https://littlehuangduck.github.io/music-hub/acceptance.html)：
+
+- 对线上页面执行 **18 组浏览器功能场景**，全部通过
+- 实时交互：电台播放与切台、歌单详情、收藏持久化、工坊节拍、全站搜索、文章弹窗、资源筛选
+- 两个视口：桌面 1440×1000、移动 390×844，均无横向溢出
+- **0 个 JavaScript 错误，0 个失败请求**
+- 附 8 张线上实拍截图、原始运行日志与可复现脚本
+
+原始证据：[acceptance.html](acceptance.html) · [ACCEPTANCE.md](ACCEPTANCE.md) · [acceptance/report.json](acceptance/report.json) · [acceptance/live-run.log](acceptance/live-run.log)
+
 ## 项目结构
 
 ```text
@@ -66,7 +78,10 @@ music-hub/
 │  └─ og.png                 # 1200×630 分享卡片
 ├─ scripts/
 │  ├─ serve.mjs              # 零依赖本地预览服务器
-│  └─ verify.mjs             # 自检脚本
+│  ├─ verify.mjs             # 自检脚本
+│  └─ acceptance-live.mjs    # 线上浏览器验收脚本（CDP）
+├─ acceptance.html           # 公开验收报告页
+├─ acceptance/               # 验收截图、原始日志与 report.json
 ├─ .github/ISSUE_TEMPLATE/   # Issue 模板
 ├─ preview.png               # README 首页截图
 └─ LICENSE                   # MIT

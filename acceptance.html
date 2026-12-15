@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>验收报告 · 音乐空间 Music Hub</title>
+  <meta name="description" content="音乐空间 Music Hub 线上网站验收报告：18 项浏览器功能场景全部通过，0 个 JS 错误，0 个网络请求失败，附手机与桌面截图证据。">
+  <meta name="theme-color" content="#17130f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    body.accept-page { background: var(--bg); }
+    .accept-main { padding: 40px 0 64px; }
+    .accept-header { height: auto; min-height: 72px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+    .accept-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+    .accept-nav .nav-link { text-decoration: none; cursor: pointer; }
+
+    .accept-hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 58px);
+      border-radius: 28px;
+      color: var(--paper);
+      background:
+        radial-gradient(700px 380px at 88% -12%, rgba(226, 92, 40, 0.35), transparent 60%),
+        radial-gradient(520px 320px at 4% 112%, rgba(30, 106, 88, 0.32), transparent 65%),
+        #1c1712;
+      box-shadow: 0 30px 70px -34px rgba(23, 19, 15, 0.65);
+    }
+    .accept-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
+      mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
+    }
+    .accept-hero > * { position: relative; }
+    .accept-hero-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .accept-hero .eyebrow { color: #ffb454; }
+    .verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border: 1px solid rgba(143, 224, 196, 0.4);
+      border-radius: 999px;
+      background: rgba(30, 106, 88, 0.32);
+      color: #b8f1dc;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .verdict-dot { width: 8px; height: 8px; border-radius: 50%; background: #63e6b6; box-shadow: 0 0 0 5px rgba(99, 230, 182, 0.16); animation: acceptPulse 2.2s ease-in-out infinite; }
+    @keyframes acceptPulse { 50% { box-shadow: 0 0 0 8px rgba(99, 230, 182, 0.04); } }
+    .accept-hero h1 { margin: 26px 0 18px; font-size: clamp(38px, 5.6vw, 74px); font-weight: 900; line-height: 1.02; letter-spacing: -0.045em; }
+    .accept-hero h1 span { color: #ffb454; }
+    .accept-hero p { max-width: 760px; margin: 0; font-size: 15px; line-height: 1.9; color: rgba(242, 232, 213, 0.78); }
+    .accept-hero p a { color: #ffd49a; text-decoration: underline; text-underline-offset: 4px; }
+    .accept-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
+    .accept-metric { padding: 18px 20px; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 16px; background: rgba(255, 255, 255, 0.04); }
+    .accept-metric strong { display: block; font-family: var(--mono); font-size: clamp(26px, 3vw, 36px); line-height: 1; color: #ffb454; }
+    .accept-metric span { display: block; margin-top: 9px; font-size: 12.5px; color: rgba(242, 232, 213, 0.68); }
+
+    .accept-section { margin-top: 56px; }
+    .accept-section-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 18px 40px; margin-bottom: 26px; }
+    .accept-section-head .eyebrow { color: var(--accent); }
+    .accept-section-head h2 { margin: 10px 0 0; font-size: clamp(28px, 3.8vw, 46px); font-weight: 900; line-height: 1.04; letter-spacing: -0.04em; }
+    .accept-section-head p { max-width: 430px; margin: 0; font-size: 13.5px; line-height: 1.85; color: var(--muted); }
+    .accept-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-top: 22px; }
+    .accept-card { padding: 24px 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+    .accept-card h3 { margin: 0 0 12px; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); font-family: var(--mono); }
+    .accept-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); }
+    .accept-card li { display: flex; gap: 9px; }
+    .accept-card li::before { content: "—"; color: var(--accent); flex: none; }
+    .accept-card code { padding: 2px 6px; border-radius: 6px; background: rgba(23, 19, 15, 0.07); font-family: var(--mono); font-size: 12px; color: var(--ink); word-break: break-all; }
+    .accept-card.wide { grid-column: 1 / -1; }
+
+    .accept-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .check-item {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 13px;
+      align-items: start;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+    .check-no { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 11px; font-weight: 700; }
+    .check-body strong { display: block; font-size: 14px; line-height: 1.4; color: var(--ink); }
+    .check-body p { margin: 5px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); overflow-wrap: anywhere; }
+    .check-body code { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+    .pass-tag { display: inline-flex; align-items: center; gap: 5px; flex: none; margin-top: 1px; padding: 4px 9px; border-radius: 999px; background: rgba(30, 106, 88, 0.11); color: #1e6a58; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; }
+    .pass-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #1e6a58; }
+
+    .accept-guard { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .guard-item { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 16px 20px; border-radius: 16px; background: #1c1712; color: var(--paper); font-size: 13px; }
+    .guard-item span { color: rgba(242, 232, 213, 0.62); }
+    .guard-item code { padding: 4px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); color: #b8f1dc; font-family: var(--mono); font-size: 12px; }
+
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .shot { margin: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--panel); }
+    .shot a { display: block; background: var(--ink); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 14px 18px; font-size: 13px; font-weight: 600; color: var(--ink); }
+    .shot figcaption span { font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+    .shot.tall { align-self: start; }
+
+    .repro-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: stretch; }
+    .repro-card { min-width: 0; padding: 24px 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+    .repro-card h3 { margin: 0 0 10px; font-size: 16px; }
+    .repro-card p { margin: 0 0 14px; font-size: 13px; line-height: 1.85; color: var(--muted); }
+    .repro-card pre { margin: 0; padding: 16px 18px; border-radius: 14px; background: #1c1712; color: #f2e8d5; font-family: var(--font-mono); font-size: 11.8px; line-height: 1.9; overflow-x: auto; }
+    .repro-card pre code { font-family: inherit; }
+    .repro-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; font-size: 12.5px; font-weight: 600; }
+    .repro-links a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+    .accept-cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-top: 56px; padding: 26px 30px; border-radius: 22px; background: var(--ink); color: var(--paper); }
+    .accept-cta p { margin: 0; font-size: 14px; line-height: 1.7; color: rgba(242, 232, 213, 0.72); }
+    .accept-cta p strong { display: block; margin-bottom: 4px; font-size: 20px; color: var(--paper); }
+    .accept-cta .btn-primary { text-decoration: none; flex: none; }
+    .accept-page .site-footer { padding-bottom: 44px; }
+    .accept-footer-note { margin: 0; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+    @media (max-width: 980px) {
+      .accept-grid, .repro-grid { grid-template-columns: minmax(0, 1fr); }
+      .accept-card, .shot { min-width: 0; }
+      .accept-checks { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .accept-main { padding-top: 24px; }
+      .accept-nav .nav-link.is-active { display: none; }
+      .accept-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .accept-guard { grid-template-columns: 1fr; }
+      .shots { grid-template-columns: 1fr; }
+      .accept-section { margin-top: 44px; }
+      .accept-hero { border-radius: 22px; }
+      .accept-hero h1 { font-size: clamp(28px, 8vw, 38px); line-height: 1.08; }
+      .accept-hero p { font-size: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .verdict-dot { animation: none; } }
+  </style>
+</head>
+<body class="accept-page">
+  <a class="skip-link" href="#accept-main">跳到验收内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner accept-header">
+      <a class="brand" href="index.html" aria-label="音乐空间 Music Hub 首页">
+        <span class="brand-mark"><span class="brand-disc"></span></span>
+        <span class="brand-text"><strong>音乐空间</strong><small>MUSIC HUB</small></span>
+      </a>
+      <nav class="accept-nav" aria-label="验收页导航">
+        <a class="nav-link" href="index.html">体验网站</a>
+        <a class="nav-link is-active" href="acceptance.html" aria-current="page">验收报告</a>
+        <a class="nav-link" href="https://github.com/LittleHuangDuck/music-hub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accept-main" class="accept-main">
+    <div class="container">
+      <section class="accept-hero" aria-labelledby="accept-title">
+        <div class="accept-hero-head">
+          <span class="eyebrow">ACCEPTANCE REPORT / 验收报告</span>
+          <span class="verdict"><span class="verdict-dot"></span>PASS · 全部通过</span>
+        </div>
+        <h1 id="accept-title">每一句“已完成”，<br>都有<span>可复查的证据</span>。</h1>
+        <p>
+          本报告记录对线上网站 <a href="https://littlehuangduck.github.io/music-hub/" target="_blank" rel="noopener noreferrer">littlehuangduck.github.io/music-hub/</a>
+          的真实浏览器验收：在固定视口中执行真实点击与键盘事件，读取 DOM、<code style="font-family:var(--font-mono);font-size:12px;">localStorage</code> 与 Web Audio 引擎状态，
+          同时监听所有网络失败与 JavaScript 错误。
+        </p>
+        <div class="accept-metrics" aria-label="验收总览">
+          <div class="accept-metric"><strong>18/18</strong><span>浏览器功能场景通过</span></div>
+          <div class="accept-metric"><strong>0</strong><span>JavaScript 错误</span></div>
+          <div class="accept-metric"><strong>0</strong><span>失败的网络请求</span></div>
+          <div class="accept-metric"><strong>2</strong><span>视口：1440×1000 / 390×844</span></div>
+        </div>
+      </section>
+
+      <div class="accept-grid">
+        <section class="accept-card">
+          <h3>WHAT WAS TESTED / 被测对象</h3>
+          <ul>
+            <li>线上地址：<code>https://littlehuangduck.github.io/music-hub/</code></li>
+            <li>版本：v2.0.0，GitHub Pages，<code>main</code> 分支根目录发布，HTTPS 已开启</li>
+            <li>最近一次实测时间：<code>2026-12-15 21:21（Asia/Shanghai）</code></li>
+            <li>公开仓库：<code>https://github.com/LittleHuangDuck/music-hub</code></li>
+          </ul>
+        </section>
+        <section class="accept-card">
+          <h3>ENVIRONMENT / 验收环境</h3>
+          <ul>
+            <li>浏览器：Microsoft Edge 159.0.4402.55（headless，真实渲染引擎）</li>
+            <li>驱动方式：Chrome DevTools Protocol，真实点击 / 键盘事件 / 截图</li>
+            <li>运行时：Node.js v24.16.0</li>
+            <li>视口：桌面 1440×1000；移动端 390×844（DPR 2）</li>
+          </ul>
+        </section>
+      </div>
+
+      <section class="accept-section" aria-labelledby="checks-title">
+        <div class="accept-section-head">
+          <div>
+            <span class="eyebrow">TEST MATRIX / 逐项结果</span>
+            <h2 id="checks-title">18 项功能场景，<br>18 项通过。</h2>
+          </div>
+          <p>每一项都来自对线上页面的真实执行结果，而不是人工目测。原始输出见页面底部的运行日志。</p>
+        </div>
+
+        <div class="accept-checks">
+          <article class="check-item"><span class="check-no">01</span><div class="check-body"><strong>首屏内容与数据规模</strong><p>统计数字 <code>06 / 49 / 05 / 18</code>；6 张歌单卡、3 个电台 tab、3 张发现页文章卡、4 个精选资源卡；横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">02</span><div class="check-body"><strong>电台启动</strong><p>点击「打开电台」：引擎 <code>mode=radio</code>、<code>playing=true</code>；黑胶加 <code>is-playing</code>；底部状态「正在生成 · 76 BPM」</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">03</span><div class="check-body"><strong>切换电台频道</strong><p>点击第 2 个 tab：<code>stationIndex=1</code>；当前频道与底部电台条均显示「深海低频」</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">04</span><div class="check-body"><strong>歌单详情弹窗</strong><p>打开首张歌单：弹窗 <code>open=true</code>，8 首曲目；收藏按钮有可读的 <code>aria-label</code>；地址变为 <code>#/playlist/rain-jazz</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">05</span><div class="check-body"><strong>收藏与本地持久化</strong><p>点击收藏：<code>aria-pressed=true</code>，导航角标 <code>1</code>；<code>localStorage["music-hub:saved:v2"]</code> 已写入该歌单</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">06</span><div class="check-body"><strong>弹窗关闭与滚动锁</strong><p>关闭后 <code>open=false</code>，地址回到 <code>#/discover</code>，页面滚动锁已解除</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">07</span><div class="check-body"><strong>我的收藏页</strong><p>导航进入收藏页：标题「歌单 1」，显示 1 张收藏歌单卡，空状态未出现</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">08</span><div class="check-body"><strong>节拍工坊初始化</strong><p>4 轨 × 8 步共 32 个格子；3 个预设（Boom Bap / House / Lo-fi）；默认 90 BPM</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">09</span><div class="check-body"><strong>节拍工坊播放</strong><p>选择 Lo-fi 并点格子后播放：<code>mode=lab</code>、<code>labPlaying=true</code>、<code>labBpm=82</code>；4 轨参与，4 个当前步进高亮，按钮变为「停止播放」</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">10</span><div class="check-body"><strong>全站搜索</strong><p>打开搜索并输入 <code>city</code>：返回 4 条结果，分组为「歌单 · 1 / 文章 · 2 / 资源 · 1」</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">11</span><div class="check-body"><strong>搜索框关闭</strong><p>真实按下 <code>Escape</code>：搜索弹窗 <code>open=false</code>，页面滚动锁解除</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">12</span><div class="check-body"><strong>专栏列表与筛选</strong><p>5 张文章卡；3 个筛选 chip「全部 / 乐评 / 札记 / 指南」；横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">13</span><div class="check-body"><strong>文章阅读弹窗</strong><p>打开首篇文章：弹窗打开、标题正确，正文 6 段，阅读区可滚动</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">14</span><div class="check-body"><strong>资源库</strong><p>18 张资源卡，计数「显示 18 / 18 个资源」，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">15</span><div class="check-body"><strong>移动端首屏</strong><p>390×844 下横向溢出 <code>0</code>；Hero 字号 49.14px；3 个频道 tab 不溢出；底栏宽 370px；页头为移动菜单按钮</p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">16</span><div class="check-body"><strong>移动端抽屉菜单</strong><p>点击菜单按钮可展开，5 个导航链接，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">17</span><div class="check-body"><strong>移动端节拍工坊</strong><p>格子 26.625px、工坊面板宽 350px，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
+          <article class="check-item"><span class="check-no">18</span><div class="check-body"><strong>移动端收藏页</strong><p>收藏数据跨页面保留：显示 1 张歌单卡，空状态未出现，横向溢出 <code>0</code></p></div><span class="pass-tag">PASS</span></article>
+        </div>
+
+        <div class="accept-guard" aria-label="零错误守卫">
+          <div class="guard-item"><span>失败的网络请求（状态码 ≥ 400）</span><code>HTTP_FAILURES []</code></div>
+          <div class="guard-item"><span>JavaScript 异常 / 控制台错误</span><code>JS_ERRORS []</code></div>
+        </div>
+      </section>
+
+      <section class="accept-section" aria-labelledby="shots-title">
+        <div class="accept-section-head">
+          <div>
+            <span class="eyebrow">VISUAL EVIDENCE / 截图证据</span>
+            <h2 id="shots-title">这些都是页面自己，<br>不是设计稿。</h2>
+          </div>
+          <p>以下截图由验收脚本在线上页面实时截取，点击可直接查看原始 PNG。移动端截图使用 390×844 视口、2 倍像素密度。</p>
+        </div>
+        <div class="shots">
+          <figure class="shot"><a href="acceptance/shots/02-radio-playing.png" target="_blank" rel="noopener"><img src="acceptance/shots/02-radio-playing.png" alt="桌面端音乐空间首页，电台正在播放深海低频并显示实时频谱" loading="lazy"></a><figcaption>电台播放中 · 桌面端<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/03-playlist-modal.png" target="_blank" rel="noopener"><img src="acceptance/shots/03-playlist-modal.png" alt="歌单详情弹窗，包含 8 首曲目与收藏按钮" loading="lazy"></a><figcaption>歌单详情弹窗 · 8 首曲目<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/04-lab.png" target="_blank" rel="noopener"><img src="acceptance/shots/04-lab.png" alt="四轨八步节拍工坊，Lo-fi 预设 82 BPM 正在播放" loading="lazy"></a><figcaption>节拍工坊 · Lo-fi 82 BPM 播放中<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/05-search.png" target="_blank" rel="noopener"><img src="acceptance/shots/05-search.png" alt="全站搜索结果，关键词 city 返回歌单、文章、资源四组结果" loading="lazy"></a><figcaption>全站搜索 · city 返回 4 条<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/07-article-modal.png" target="_blank" rel="noopener"><img src="acceptance/shots/07-article-modal.png" alt="文章阅读弹窗，显示标题、作者与正文段落" loading="lazy"></a><figcaption>文章阅读弹窗 · 可滚动长文<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/08-resources.png" target="_blank" rel="noopener"><img src="acceptance/shots/08-resources.png" alt="资源库页面，18 个资源卡片与分类筛选" loading="lazy"></a><figcaption>资源库 · 18 个资源卡<span>1440 × 1000</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/09-discover-mobile.png" target="_blank" rel="noopener"><img src="acceptance/shots/09-discover-mobile.png" alt="移动端首页，单栏布局、无横向溢出" loading="lazy"></a><figcaption>移动端首屏 · 无横向溢出<span>390 × 844 @2x</span></figcaption></figure>
+          <figure class="shot"><a href="acceptance/shots/11-lab-mobile.png" target="_blank" rel="noopener"><img src="acceptance/shots/11-lab-mobile.png" alt="移动端节拍工坊，四轨八步格子完整显示" loading="lazy"></a><figcaption>移动端节拍工坊 · 格子不挤压<span>390 × 844 @2x</span></figcaption></figure>
+        </div>
+      </section>
+
+      <section class="accept-section" aria-labelledby="repro-title">
+        <div class="accept-section-head">
+          <div>
+            <span class="eyebrow">REPRODUCE / 自己复查</span>
+            <h2 id="repro-title">你不必相信报告，<br>可以自己跑一遍。</h2>
+          </div>
+          <p>静态自检无需浏览器；完整验收脚本需要本机 Edge 与 Node.js 22+。所有结果都来自标准 DOM 状态，没有隐藏的后门接口。</p>
+        </div>
+        <div class="repro-grid">
+          <div class="repro-card">
+            <h3>静态自检（零依赖）</h3>
+            <p>检查文件完整、JS 语法、本地资源引用、内容规模与 ID 唯一性，并确认没有外部音频依赖。</p>
+            <pre><code>git clone https://github.com/LittleHuangDuck/music-hub.git
+cd music-hub
+node scripts/verify.mjs</code></pre>
+            <div class="repro-links">
+              <a href="scripts/verify.mjs">查看 verify.mjs</a>
+              <a href="https://github.com/LittleHuangDuck/music-hub">仓库源码</a>
+            </div>
+          </div>
+          <div class="repro-card">
+            <h3>浏览器验收（线上地址）</h3>
+            <p>先以远程调试端口启动 Edge，再运行验收脚本；脚本会真实点击页面并打印 18 组状态与零错误守卫。</p>
+            <pre><code># 1. 启动 Edge（端口 9223，可自行调整）
+msedge --headless=new --remote-debugging-port=9223 \
+  --disable-gpu --mute-audio about:blank
+
+# 2. 运行浏览器验收
+node scripts/acceptance-live.mjs</code></pre>
+            <div class="repro-links">
+              <a href="scripts/acceptance-live.mjs">查看验收脚本</a>
+              <a href="acceptance/live-run.log">最近一次原始输出</a>
+              <a href="acceptance/report.json">report.json</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="accept-cta">
+        <p><strong>验收已完成，页面可以直接体验。</strong>如果你发现任何一项与报告不符，欢迎在 GitHub 提交 Issue，我会按同一份清单复测。</p>
+        <a class="btn btn-primary btn-lg" href="index.html">打开线上网站</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="音乐空间 Music Hub 首页">
+          <span class="brand-mark"><span class="brand-disc"></span></span>
+          <span class="brand-text"><strong>音乐空间</strong><small>MUSIC HUB</small></span>
+        </a>
+        <p class="footer-note">不追热点，只追好听。<br>把想法，做成看得见、听得到的东西。</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">发现</a>
+        <a href="index.html#/articles">专栏</a>
+        <a href="index.html#/resources">资源</a>
+        <a href="index.html#/lab">工坊</a>
+        <a href="acceptance.html">验收报告</a>
+        <a href="https://github.com/LittleHuangDuck/music-hub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 音乐空间 Music Hub · 由 DeepSeek Harness × LittleHuangDuck 从零搭建</span>
+      <span class="accept-footer-note">ACCEPTANCE REPORT · 18 / 18 PASS</span>
+    </div>
+  </footer>
+</body>
+</html>
