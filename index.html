@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音乐空间 Music Hub — 把耳朵借给下一首歌</title>
+  <meta name="description" content="音乐空间是一个不追热点的音乐社区：6 张编辑歌单、5 篇长读、18 个精选资源，还有一间在浏览器里实时生成声音的电台和八步节拍工坊。">
+  <meta name="theme-color" content="#0c0b0a">
+  <meta property="og:title" content="音乐空间 Music Hub — 把耳朵借给下一首歌">
+  <meta property="og:description" content="6 张编辑歌单、5 篇长读、18 个精选资源，一间实时生成的合成器电台，以及一个可以动手的八步节拍工坊。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://littlehuangduck.github.io/music-hub/">
+  <meta property="og:image" content="https://littlehuangduck.github.io/music-hub/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#/discover" data-route="discover" aria-label="音乐空间 Music Hub 首页">
+        <span class="brand-mark"><span class="brand-disc"></span></span>
+        <span class="brand-text"><strong>音乐空间</strong><small>MUSIC HUB</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <button type="button" class="nav-link is-active" data-route="discover">发现</button>
+        <button type="button" class="nav-link" data-route="articles">专栏</button>
+        <button type="button" class="nav-link" data-route="resources">资源</button>
+        <button type="button" class="nav-link" data-route="lab">工坊</button>
+        <button type="button" class="nav-link" data-route="saved">我的收藏 <span class="nav-badge" id="savedCount" hidden>0</span></button>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="searchBtn" aria-label="搜索（按 / 键）">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        </button>
+        <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="移动端导航">
+      <button type="button" class="mobile-link nav-link is-active" data-route="discover">发现</button>
+      <button type="button" class="mobile-link nav-link" data-route="articles">专栏</button>
+      <button type="button" class="mobile-link nav-link" data-route="resources">资源</button>
+      <button type="button" class="mobile-link nav-link" data-route="lab">工坊</button>
+      <button type="button" class="mobile-link nav-link" data-route="saved">我的收藏</button>
+    </nav>
+    <p class="mobile-note">不追热点，只追好听。<br>所有声音都在浏览器里实时生成。</p>
+  </div>
+
+  <main id="main">
+    <!-- ============================================================ -->
+    <!-- 发现                                                          -->
+    <!-- ============================================================ -->
+    <section class="view" data-view="discover">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow hero-eyebrow"><span class="live-dot"></span> SIDE A · 2026 · ISSUE 02</span>
+            <h1 class="hero-title">把耳朵，<br><span class="hero-accent">借给</span>下一首歌<span class="hero-dot">。</span></h1>
+            <p class="hero-lead">音乐空间是一个不追热点的音乐社区。这里有人写歌单、写乐评、分享工具，也有一间永远在线的合成器电台——所有声音都在你的浏览器里实时生成。</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="heroPlay" data-radio-toggle aria-label="播放或暂停电台">
+                <span id="heroPlayIcon" class="btn-icon"></span><span id="heroPlayLabel">打开电台</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-lg" data-scroll-to="playlists">
+                <span>逛逛歌单</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+              </button>
+            </div>
+            <dl class="hero-stats">
+              <div><dt>编辑歌单</dt><dd data-stat="playlists">06</dd></div>
+              <div><dt>私藏曲目</dt><dd data-stat="tracks">49</dd></div>
+              <div><dt>长篇阅读</dt><dd data-stat="articles">05</dd></div>
+              <div><dt>精选资源</dt><dd data-stat="resources">18</dd></div>
+            </dl>
+          </div>
+
+          <aside class="radio-stage" id="radioStage" data-station="jazz" aria-label="生成式电台">
+            <div class="stage-head">
+              <span class="on-air"><i></i> ON AIR</span>
+              <span class="stage-mono">GENERATIVE · WEB AUDIO</span>
+            </div>
+            <div class="vinyl-wrap">
+              <svg class="tonearm" viewBox="0 0 160 260" aria-hidden="true">
+                <circle cx="132" cy="34" r="26" fill="#1d1915" stroke="#4a4034" stroke-width="2"/>
+                <circle cx="132" cy="34" r="9" fill="var(--station-accent,#ffb454)"/>
+                <path d="M132 34 L112 170" stroke="#d8ccb6" stroke-width="7" stroke-linecap="round"/>
+                <path d="M132 34 L112 170" stroke="#776b58" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+                <rect x="92" y="164" width="40" height="54" rx="7" fill="#c9b99c" transform="rotate(8 112 170)"/>
+                <rect x="101" y="206" width="22" height="14" rx="3" fill="#1a1612" transform="rotate(8 112 170)"/>
+              </svg>
+              <div class="vinyl" id="heroVinyl">
+                <span class="vinyl-sheen"></span>
+                <div class="vinyl-label">
+                  <span class="vinyl-side">SIDE A · 33⅓ RPM</span>
+                  <strong id="vinylName">雨夜爵士</strong>
+                  <span class="vinyl-en" id="vinylEn">RAINY JAZZ</span>
+                </div>
+                <span class="vinyl-hole"></span>
+              </div>
+            </div>
+            <div class="stage-now">
+              <div class="stage-copy">
+                <span class="eyebrow">NOW PLAYING / 正在播放</span>
+                <h2 id="stationName">雨夜爵士</h2>
+                <p id="stationDesc">电钢琴、刷子鼓与一点窗外雨声。四小节一轮，即兴从不重复。</p>
+              </div>
+              <button type="button" class="round-play" id="stagePlay" data-radio-toggle aria-label="播放或暂停电台"><span id="stagePlayIcon" class="btn-icon"></span></button>
+            </div>
+            <canvas id="heroViz" class="viz" data-bars="56" aria-hidden="true"></canvas>
+            <div class="station-tabs" id="stationTabs" role="group" aria-label="电台频道"></div>
+            <p class="stage-foot">无需下载 · 点击即可播放 · 每次即兴都不重复</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>AMBIENT</span><i>✦</i><span>CITY POP</span><i>✦</i><span>JAZZ</span><i>✦</i><span>LO-FI</span><i>✦</i><span>SYNTHWAVE</span><i>✦</i><span>FOLK</span><i>✦</i><span>SAMPLE</span><i>✦</i><span>WEB AUDIO</span><i>✦</i>
+          <span>AMBIENT</span><i>✦</i><span>CITY POP</span><i>✦</i><span>JAZZ</span><i>✦</i><span>LO-FI</span><i>✦</i><span>SYNTHWAVE</span><i>✦</i><span>FOLK</span><i>✦</i><span>SAMPLE</span><i>✦</i><span>WEB AUDIO</span><i>✦</i>
+        </div>
+      </div>
+
+      <section class="section" id="playlists">
+        <div class="container">
+          <header class="section-head">
+            <div>
+              <span class="eyebrow">01 / CURATED PLAYLISTS</span>
+              <h2>编辑精选<span class="h2-dot">.</span></h2>
+            </div>
+            <p>六张歌单，六种把时间调慢的方法。<br>点开看看我们为什么这样排。</p>
+          </header>
+          <div class="playlist-grid" id="playlistGrid"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="discover-articles">
+        <div class="container">
+          <header class="section-head">
+            <div>
+              <span class="eyebrow">02 / NOTES &amp; REVIEWS</span>
+              <h2>不只是听<span class="h2-dot">.</span></h2>
+            </div>
+            <p>乐评、札记与制作指南。<br>把耳朵借出去之前，先借一点好奇心。</p>
+          </header>
+          <div class="article-grid" id="discoverArticles"></div>
+          <div class="section-cta">
+            <button type="button" class="btn btn-ghost" data-route="articles">
+              <span>全部专栏</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="discover-resources">
+        <div class="container">
+          <header class="section-head">
+            <div>
+              <span class="eyebrow">03 / THE LIBRARY</span>
+              <h2>趁手的工具<span class="h2-dot">.</span></h2>
+            </div>
+            <p>从交互乐理到免费合成器，<br>每一个都是我们真的会反复打开的网站。</p>
+          </header>
+          <div class="resource-grid" id="discoverResources"></div>
+          <div class="section-cta">
+            <button type="button" class="btn btn-ghost" data-route="resources">
+              <span>全部资源</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section community-section">
+        <div class="container">
+          <div class="community-card">
+            <div>
+              <span class="eyebrow">OPEN CALL / 一起共建</span>
+              <h2>你也有一首<br>想推荐的歌吗？</h2>
+              <p>音乐空间是开放的。在 GitHub 上提交一首歌、一个资源，或者直接修改数据文件发起 Pull Request。被收录的内容会在下一期编辑精选里出现。</p>
+            </div>
+            <div class="community-actions">
+              <a class="btn btn-primary btn-lg" href="https://github.com/LittleHuangDuck/music-hub/issues/new/choose" target="_blank" rel="noopener noreferrer">
+                <span>推荐一首歌 / 资源</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="https://github.com/LittleHuangDuck/music-hub" target="_blank" rel="noopener noreferrer">
+                <span>查看源码</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 专栏                                                          -->
+    <!-- ============================================================ -->
+    <section class="view" data-view="articles" hidden>
+      <div class="container page-head">
+        <span class="eyebrow">COLUMN / 专栏</span>
+        <h1>把音乐，<br>写成可以读的东西<span class="h2-dot">.</span></h1>
+        <p class="page-lead">乐评、札记与制作指南。点开任意一篇，用六分钟换一种听法。</p>
+        <div class="filter-chips" id="articleFilters"></div>
+      </div>
+      <div class="container">
+        <div class="article-grid article-grid--wide" id="articleGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 资源                                                          -->
+    <!-- ============================================================ -->
+    <section class="view" data-view="resources" hidden>
+      <div class="container page-head">
+        <span class="eyebrow">LIBRARY / 资源库</span>
+        <h1>少一点收藏，<br>多一点真的会用<span class="h2-dot">.</span></h1>
+        <p class="page-lead">18 个反复打开过的网站与工具，按乐理、工具、采样、灵感与资料库整理。</p>
+        <div class="resource-toolbar">
+          <div class="filter-chips" id="resourceFilter"></div>
+          <label class="search-box">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input id="resourceSearch" type="search" placeholder="搜索资源…" aria-label="搜索资源" autocomplete="off">
+          </label>
+        </div>
+        <p class="resource-count" id="resourceCount"></p>
+      </div>
+      <div class="container">
+        <div class="resource-grid" id="resourceGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 工坊                                                          -->
+    <!-- ============================================================ -->
+    <section class="view" data-view="lab" hidden>
+      <div class="container page-head">
+        <span class="eyebrow">PLAYGROUND / 工坊</span>
+        <h1>动手，<br>做一段自己的节拍<span class="h2-dot">.</span></h1>
+        <p class="page-lead">八步音序器，四个声部，全部在浏览器里实时合成。点格子、换预设、调速度，然后按下播放。</p>
+      </div>
+      <div class="container lab-layout">
+        <div class="lab-panel">
+          <div class="lab-top">
+            <div>
+              <span class="eyebrow">STEP SEQUENCER / 八步音序器</span>
+              <h2>节拍工作台</h2>
+            </div>
+            <div class="lab-presets" role="group" aria-label="节奏预设">
+              <button type="button" data-lab-preset="boombap" aria-pressed="true">Boom Bap</button>
+              <button type="button" data-lab-preset="house" aria-pressed="false">House</button>
+              <button type="button" data-lab-preset="lofi" aria-pressed="false">Lo-fi</button>
+            </div>
+          </div>
+          <div class="seq-wrap">
+            <div class="seq-steps-head">
+              <span></span>
+              <div class="seq-beats"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+            </div>
+            <div class="seq-grid" id="seqGrid"></div>
+          </div>
+          <div class="lab-controls">
+            <div class="lab-bpm">
+              <label for="labBpm">速度</label>
+              <input id="labBpm" type="range" min="60" max="160" step="1" value="90">
+              <span id="labBpmValue">90 BPM</span>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="labRandom">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg>
+                <span>灵感一下</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="labClear">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+                <span>清空</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="labToggle"></button>
+            </div>
+          </div>
+        </div>
+        <aside class="lab-info">
+          <div class="lab-card">
+            <span class="eyebrow">HOW IT WORKS</span>
+            <h3>一点声音原理</h3>
+            <ul>
+              <li><strong>底鼓 KICK</strong>：正弦波从 150Hz 滑到 43Hz，低频负责让身体先动起来。</li>
+              <li><strong>军鼓 SNARE</strong>：带通噪声叠加一个短促的三角波，模拟鼓皮与响弦。</li>
+              <li><strong>踩镲 HI-HAT</strong>：高通噪声，越短的包络听起来越“紧”。</li>
+              <li><strong>贝斯 BASS</strong>：C 小调五声音阶，每步自动换音，但你决定它在哪响。</li>
+            </ul>
+          </div>
+          <div class="lab-card lab-card-accent">
+            <span class="eyebrow">TIP</span>
+            <p>如果听起来太满，试着拿掉几个踩镲——留白也是节奏的一部分。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 我的收藏                                                      -->
+    <!-- ============================================================ -->
+    <section class="view" data-view="saved" hidden>
+      <div class="container page-head">
+        <span class="eyebrow">YOUR LIBRARY / 我的收藏</span>
+        <h1>把喜欢的，<br>留在这里<span class="h2-dot">.</span></h1>
+        <p class="page-lead">收藏只保存在这台设备的浏览器里，不会上传，也不会有算法偷看。</p>
+      </div>
+      <div class="container" id="savedContent"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#/discover" data-route="discover" aria-label="音乐空间 Music Hub 首页">
+          <span class="brand-mark"><span class="brand-disc"></span></span>
+          <span class="brand-text"><strong>音乐空间</strong><small>MUSIC HUB</small></span>
+        </a>
+        <p class="footer-note">不追热点，只追好听。<br>把想法，做成看得见、听得到的东西。</p>
+      </div>
+      <div class="footer-links">
+        <a href="#/discover" data-route="discover">发现</a>
+        <a href="#/articles" data-route="articles">专栏</a>
+        <a href="#/resources" data-route="resources">资源</a>
+        <a href="#/lab" data-route="lab">工坊</a>
+        <a href="https://github.com/LittleHuangDuck/music-hub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 音乐空间 Music Hub · 由 DeepSeek Harness × LittleHuangDuck 从零搭建</span>
+      <span>HTML / CSS / JS · 零依赖 · Web Audio API</span>
+    </div>
+  </footer>
+
+  <aside class="player-dock" id="playerDock" aria-label="电台播放器">
+    <div class="dock-station">
+      <span class="dock-cover"><span class="dock-cover-disc"></span></span>
+      <div class="dock-titles">
+        <strong id="dockName">雨夜爵士</strong>
+        <span id="dockEn">RAINY JAZZ · 76 BPM</span>
+      </div>
+    </div>
+    <div class="dock-controls">
+      <button type="button" class="dock-btn" data-dock-prev aria-label="上一频道">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v14L8 12l11-7z" fill="currentColor" stroke="none"/><line x1="5" y1="5" x2="5" y2="19"/></svg>
+      </button>
+      <button type="button" class="dock-play" data-radio-toggle aria-label="播放或暂停电台"><span id="dockPlayIcon" class="btn-icon"></span></button>
+      <button type="button" class="dock-btn" data-dock-next aria-label="下一频道">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14l11-7L5 5z" fill="currentColor" stroke="none"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+    </div>
+    <div class="dock-wave"><canvas id="dockViz" class="viz" data-bars="26" aria-hidden="true"></canvas></div>
+    <div class="dock-volume">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.72" aria-label="音量">
+    </div>
+    <div class="dock-status"><span class="dock-live" id="dockLive"></span><span id="dockStatus">电台待机 · 点击播放</span></div>
+  </aside>
+
+  <dialog class="dialog" id="detailDialog" aria-modal="true">
+    <div class="dialog-panel" id="dialogPanel"></div>
+  </dialog>
+
+  <dialog class="dialog search-dialog" id="searchDialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="search-panel">
+      <div class="search-head">
+        <span class="eyebrow" id="searchTitle">SEARCH / 搜索</span>
+        <button type="button" class="icon-btn" data-close-search aria-label="关闭搜索">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="search-field">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索歌单、文章、资源…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-foot"><span><kbd>/</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">音乐空间需要启用 JavaScript 才能播放生成式电台、筛选歌单与使用节拍工坊。</div>
+  </noscript>
+
+  <script src="assets/data.js" defer></script>
+  <script src="assets/audio.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

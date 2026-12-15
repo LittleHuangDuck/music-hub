@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 在线体验音乐空间
+    url: https://littlehuangduck.github.io/music-hub/
+    about: 先听听、看看、点一点，再回来提建议。
+  - name: 作者的主页
+    url: https://github.com/LittleHuangDuck
+    about: 更多项目与联系方式。

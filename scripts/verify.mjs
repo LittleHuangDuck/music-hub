@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+/**
+ * 零依赖自检脚本：语法、资源引用、内容规模与唯一性。
+ * 用法：node scripts/verify.mjs
+ */
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const failures = [];
+const notes = [];
+const rel = (value) => path.relative(root, value).split(path.sep).join("/");
+const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
+const fail = (message) => failures.push(message);
+const pass = (message) => notes.push(message);
+
+const required = [
+  "index.html",
+  "assets/styles.css",
+  "assets/app.js",
+  "assets/audio.js",
+  "assets/data.js",
+  "assets/favicon.svg",
+  "assets/og.png",
+  "preview.png",
+  "README.md",
+  "CONTRIBUTING.md",
+  "LICENSE",
+  ".nojekyll",
+];
+
+for (const file of required) {
+  if (!fs.existsSync(path.join(root, file))) fail(`缺少文件：${file}`);
+}
+if (!failures.length) pass(`必需文件齐全（${required.length} 项）`);
+
+for (const file of ["assets/app.js", "assets/data.js", "assets/audio.js", "scripts/serve.mjs", "scripts/verify.mjs"]) {
+  try {
+    execFileSync(process.execPath, ["--check", path.join(root, file)], { stdio: "pipe" });
+  } catch (error) {
+    fail(`${file} 语法检查失败：${String(error.stderr || error.message).split("\n")[0]}`);
+  }
+}
+pass("JavaScript 语法检查通过");
+
+const html = read("index.html");
+const references = new Set();
+for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+  const value = match[1];
+  if (!value || value.startsWith("#") || /^(https?:|mailto:|data:|javascript:)/.test(value)) continue;
+  references.add(value.split(/[?#]/)[0]);
+}
+for (const reference of references) {
+  if (!fs.existsSync(path.join(root, reference))) fail(`index.html 引用了不存在的本地资源：${reference}`);
+}
+pass(`index.html 本地资源引用检查通过（${references.size} 项）`);
+
+const css = read("assets/styles.css");
+if (/@import\s|url\(\s*["']?https?:/i.test(css)) fail("styles.css 不应依赖外部样式或远程图片");
+else pass("styles.css 无外部依赖");
+
+const sandbox = { window: {} };
+vm.runInNewContext(read("assets/data.js"), sandbox, { filename: "assets/data.js" });
+const data = sandbox.window.MUSIC_HUB_DATA;
+if (!data) fail("data.js 没有导出 window.MUSIC_HUB_DATA");
+else {
+  const { stations, playlists, articles, resources } = data;
+  const groups = { stations, playlists, articles, resources };
+  for (const [name, list] of Object.entries(groups)) {
+    if (!Array.isArray(list) || !list.length) {
+      fail(`${name} 为空`);
+      continue;
+    }
+    const ids = list.map((item) => item.id);
+    if (new Set(ids).size !== ids.length) fail(`${name} 存在重复 id`);
+  }
+  const tracks = playlists.reduce((total, playlist) => total + (playlist.tracks || []).length, 0);
+  if (playlists.length < 6) fail(`歌单数量不足：${playlists.length}`);
+  if (articles.length < 5) fail(`文章数量不足：${articles.length}`);
+  if (resources.length < 18) fail(`资源数量不足：${resources.length}`);
+  if (tracks < 40) fail(`曲目数量不足：${tracks}`);
+  if (stations.length !== 3) fail(`电台数量应为 3，实际 ${stations.length}`);
+  for (const playlist of playlists) {
+    if (!Array.isArray(playlist.tracks) || playlist.tracks.length < 6) fail(`歌单曲目不足：${playlist.id}`);
+  }
+  pass(`内容规模：${playlists.length} 歌单 / ${tracks} 曲目 / ${articles.length} 文章 / ${resources.length} 资源 / ${stations.length} 电台`);
+}
+
+const engine = read("assets/audio.js");
+for (const method of ["toggleRadio", "selectStation", "startLab", "stopLab", "setLabPattern", "setLabBpm", "setVolume", "subscribe", "getLevels"]) {
+  if (!engine.includes(method + ":")) fail(`audio.js 缺少 MusicEngine 方法：${method}`);
+}
+if (/<audio\b|<video\b|\.(mp3|wav|ogg|m4a)["']/i.test(html + engine)) fail("项目应只靠 Web Audio 实时合成，不应包含音频文件引用");
+else pass("无外部音频文件，全部声音由 Web Audio 实时生成");
+
+if (failures.length) {
+  console.error("Music Hub 自检未通过：");
+  for (const message of failures) console.error("  ✗ " + message);
+  process.exitCode = 1;
+} else {
+  console.log("Music Hub 自检通过 ✓");
+  for (const message of notes) console.log("  ✓ " + message);
+}
