@@ -30,6 +30,11 @@ const required = [
   "CONTRIBUTING.md",
   "LICENSE",
   ".nojekyll",
+  "acceptance.html",
+  "ACCEPTANCE.md",
+  "acceptance/report.json",
+  "acceptance/live-run.log",
+  "scripts/acceptance-live.mjs",
 ];
 
 for (const file of required) {
@@ -37,7 +42,7 @@ for (const file of required) {
 }
 if (!failures.length) pass(`必需文件齐全（${required.length} 项）`);
 
-for (const file of ["assets/app.js", "assets/data.js", "assets/audio.js", "scripts/serve.mjs", "scripts/verify.mjs"]) {
+for (const file of ["assets/app.js", "assets/data.js", "assets/audio.js", "scripts/serve.mjs", "scripts/verify.mjs", "scripts/acceptance-live.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(root, file)], { stdio: "pipe" });
   } catch (error) {
@@ -47,16 +52,31 @@ for (const file of ["assets/app.js", "assets/data.js", "assets/audio.js", "scrip
 pass("JavaScript 语法检查通过");
 
 const html = read("index.html");
-const references = new Set();
-for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
-  const value = match[1];
-  if (!value || value.startsWith("#") || /^(https?:|mailto:|data:|javascript:)/.test(value)) continue;
-  references.add(value.split(/[?#]/)[0]);
+for (const page of ["index.html", "acceptance.html"]) {
+  const markup = read(page);
+  const references = new Set();
+  for (const match of markup.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const value = match[1];
+    if (!value || value.startsWith("#") || /^(https?:|mailto:|data:|javascript:)/.test(value)) continue;
+    references.add(value.split(/[?#]/)[0]);
+  }
+  for (const reference of references) {
+    if (!fs.existsSync(path.join(root, reference))) fail(`${page} 引用了不存在的本地资源：${reference}`);
+  }
+  pass(`${page} 本地资源引用检查通过（${references.size} 项）`);
 }
-for (const reference of references) {
-  if (!fs.existsSync(path.join(root, reference))) fail(`index.html 引用了不存在的本地资源：${reference}`);
+
+try {
+  const report = JSON.parse(read("acceptance/report.json"));
+  const summary = report.summary || {};
+  if (report.result !== "PASS" || summary.scenarios !== 18 || summary.passed !== 18 || summary.failed !== 0 || summary.jsErrors !== 0 || summary.httpFailures !== 0) {
+    fail("acceptance/report.json 的验收结果不是预期的 18/18 PASS、0 错误");
+  } else {
+    pass(`验收报告：${summary.passed}/${summary.scenarios} PASS，JS 错误 ${summary.jsErrors}，网络失败 ${summary.httpFailures}`);
+  }
+} catch (error) {
+  fail(`acceptance/report.json 无法解析：${error.message}`);
 }
-pass(`index.html 本地资源引用检查通过（${references.size} 项）`);
 
 const css = read("assets/styles.css");
 if (/@import\s|url\(\s*["']?https?:/i.test(css)) fail("styles.css 不应依赖外部样式或远程图片");

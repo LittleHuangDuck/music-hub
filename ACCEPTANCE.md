@@ -7,7 +7,8 @@
 | 被测线上地址 | <https://littlehuangduck.github.io/music-hub/> |
 | 公开验收页 | <https://littlehuangduck.github.io/music-hub/acceptance.html> |
 | 版本 | v2.0.0（GitHub Pages，main 分支根目录，HTTPS） |
-| 验收时间 | 2026-12-15 21:21（Asia/Shanghai） |
+| 被测提交 | `d0d8045`（v2.0.0 + 验收报告页） |
+| 验收时间 | 2026-12-15 21:19（Asia/Shanghai） |
 | 浏览器 | Microsoft Edge 159.0.4402.55 headless，通过 CDP 执行真实点击与键盘事件 |
 | 视口 | 桌面 1440×1000；移动 390×844（DPR 2） |
 | 运行时 | Node.js v24.16.0 |

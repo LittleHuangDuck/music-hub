@@ -1,0 +1,63 @@
+{
+  "project": "音乐空间 Music Hub",
+  "version": "2.0.0",
+  "testedCommit": "d0d8045528015550c437b8ff3dc52aa8b930a419",
+  "testedAt": "2026-12-15T13:19:19.033Z",
+  "testedAtLocal": "2026-12-15 21:19:19 +08:00",
+  "url": "https://littlehuangduck.github.io/music-hub/",
+  "result": "PASS",
+  "summary": {
+    "scenarios": 18,
+    "passed": 18,
+    "failed": 0,
+    "jsErrors": 0,
+    "httpFailures": 0
+  },
+  "environment": {
+    "browser": "Microsoft Edge 159.0.4402.55 (headless)",
+    "driver": "Chrome DevTools Protocol (real clicks, keyboard events, screenshots)",
+    "runtime": "Node.js v24.16.0",
+    "viewports": ["1440x1000", "390x844@2x"]
+  },
+  "staticCheck": {
+    "command": "node scripts/verify.mjs",
+    "exitCode": 0
+  },
+  "evidence": {
+    "log": "acceptance/live-run.log",
+    "screenshots": [
+      "acceptance/shots/02-radio-playing.png",
+      "acceptance/shots/03-playlist-modal.png",
+      "acceptance/shots/04-lab.png",
+      "acceptance/shots/05-search.png",
+      "acceptance/shots/07-article-modal.png",
+      "acceptance/shots/08-resources.png",
+      "acceptance/shots/09-discover-mobile.png",
+      "acceptance/shots/11-lab-mobile.png"
+    ]
+  },
+  "checks": [
+    { "id": "01", "name": "首屏内容与数据规模", "status": "PASS", "actual": { "stats": ["06", "49", "05", "18"], "playlists": 6, "articles": 3, "resources": 4, "stationTabs": 3, "overflowX": 0 } },
+    { "id": "02", "name": "电台启动", "status": "PASS", "actual": { "engineMode": "radio", "playing": true, "vinylClass": "vinyl is-playing", "dockName": "雨夜爵士", "dockStatus": "正在生成 · 76 BPM" } },
+    { "id": "03", "name": "切换电台频道", "status": "PASS", "actual": { "stationIndex": 1, "stationName": "深海低频", "dockName": "深海低频" } },
+    { "id": "04", "name": "歌单详情弹窗", "status": "PASS", "actual": { "open": true, "title": "雨天，窗，和一杯冷掉的咖啡", "tracks": 8, "hash": "#/playlist/rain-jazz" } },
+    { "id": "05", "name": "收藏与本地持久化", "status": "PASS", "actual": { "modalPressed": "true", "savedCount": "1", "storage": "{\"playlists\":[\"rain-jazz\"],\"articles\":[],\"resources\":[]}" } },
+    { "id": "06", "name": "弹窗关闭与滚动锁", "status": "PASS", "actual": { "open": false, "hash": "#/discover", "locked": false } },
+    { "id": "07", "name": "我的收藏页", "status": "PASS", "actual": { "view": "saved", "heading": "歌单 1", "cards": 1, "empty": false } },
+    { "id": "08", "name": "节拍工坊初始化", "status": "PASS", "actual": { "cells": 32, "presets": 3, "bpm": 90 } },
+    { "id": "09", "name": "节拍工坊播放", "status": "PASS", "actual": { "engineMode": "lab", "labPlaying": true, "labBpm": 82, "tracks": 4, "currentStepCells": 4, "label": "停止播放", "overflowX": 0 } },
+    { "id": "10", "name": "全站搜索", "status": "PASS", "actual": { "results": 4, "groups": ["歌单 · 1", "文章 · 2", "资源 · 1"] } },
+    { "id": "11", "name": "搜索关闭", "status": "PASS", "actual": { "open": false, "locked": false } },
+    { "id": "12", "name": "专栏列表与筛选", "status": "PASS", "actual": { "count": 5, "filters": ["全部", "乐评", "札记", "指南"], "overflowX": 0 } },
+    { "id": "13", "name": "文章阅读弹窗", "status": "PASS", "actual": { "open": true, "title": "为什么我们总在雨天听爵士？", "paragraphs": 6, "readerScrolls": true } },
+    { "id": "14", "name": "资源库", "status": "PASS", "actual": { "count": 18, "countLabel": "显示 18 / 18 个资源", "overflowX": 0 } },
+    { "id": "15", "name": "移动端首屏", "status": "PASS", "actual": { "overflowX": 0, "heroFontSize": "49.14px", "tabsOverflow": false, "menuDisplay": "grid", "navDisplay": "none", "dockWidth": 370 } },
+    { "id": "16", "name": "移动端抽屉菜单", "status": "PASS", "actual": { "open": true, "links": 5, "overflowX": 0 } },
+    { "id": "17", "name": "移动端节拍工坊", "status": "PASS", "actual": { "overflowX": 0, "cellWidth": 26.625, "panelWidth": 350 } },
+    { "id": "18", "name": "移动端收藏页", "status": "PASS", "actual": { "overflowX": 0, "cards": 1, "empty": false } }
+  ],
+  "guards": {
+    "HTTP_FAILURES": [],
+    "JS_ERRORS": []
+  }
+}
