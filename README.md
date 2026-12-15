@@ -2,9 +2,9 @@
 
 > 把耳朵，借给下一首歌。
 
-一个不追热点的音乐社区：6 张编辑歌单、49 首私藏曲目、5 篇长读、18 个精选资源，还有一间在浏览器里实时生成声音的合成器电台和八步节拍工坊。
+一个不追热点的音乐社区：6 张编辑歌单、49 首私藏曲目、5 篇长读、18 个精选资源，还有一间在浏览器里实时生成声音的合成器电台、八步节拍工坊和一枚可以伴你入睡的定时器。
 
-**[在线体验 →](https://littlehuangduck.github.io/music-hub/)** · **[验收报告（18/18 通过）](https://littlehuangduck.github.io/music-hub/acceptance.html)** · **[提交建议](https://github.com/LittleHuangDuck/music-hub/issues)** · **[贡献指南](CONTRIBUTING.md)**
+**[在线体验 →](https://littlehuangduck.github.io/music-hub/)** · **[验收报告（23/23 通过）](https://littlehuangduck.github.io/music-hub/acceptance.html)** · **[更新日志](CHANGELOG.md)** · **[提交建议](https://github.com/LittleHuangDuck/music-hub/issues)** · **[贡献指南](CONTRIBUTING.md)**
 
 ![音乐空间首页预览](preview.png)
 
@@ -12,9 +12,11 @@
 
 - **真歌单，不是随机列表**：6 张歌单围绕雨天爵士、City Pop、专注、公路、东方采样与深夜代码展开，每首歌都配了一句选曲理由。
 - **打开就有声音**：3 个电台频道（雨夜爵士 / 深海低频 / 日落合成器）与 8 步节拍工坊全部用 Web Audio API 实时合成，不加载任何音频文件，也没有版权曲库依赖。
-- **可以读、可以搜、可以收藏**：5 篇原创长读、18 个实用资源，支持全站搜索（按 `/`）、歌单/文章详情与本地收藏夹（`localStorage`）。
+- **可以读、可以搜、可以收藏**：5 篇原创长读、18 个实用资源，支持全站搜索（按 `/`，`↑` / `↓` 选择、`Enter` 打开）、歌单/文章详情、一键复制歌单与深链，以及本地收藏夹（`localStorage`）。
+- **记得你的选择**：电台频道、音量与尚未到期的睡眠定时都会保存在本地；刷新页面后恢复设置，但不会自动出声。
+- **睡眠定时**：电台条上可设置 15 / 30 / 60 分钟后自动暂停；到时若正在播放节拍工坊，则结束节拍播放。
 - **零构建、零外部请求、零追踪**：纯 HTML / CSS / JavaScript，部署到 GitHub Pages 即可运行；没有框架、没有打包步骤、没有第三方分析脚本。
-- **从零重写**：本站为 v2.0.0 全新重写，从视觉系统、内容结构到音频引擎与交互全部重做。
+- **从零重写**：本站为 v2.0.0 全新重写，v2.1.0 继续打磨了键盘操作、深链分享、设置记忆与睡眠定时。
 
 ## 功能地图
 
@@ -24,6 +26,7 @@
 | **专栏** | 按「乐评 / 札记 / 指南」筛选 5 篇长读，打开沉浸式阅读弹窗 |
 | **资源** | 按类型筛选或搜索 18 个网站与工具：乐理 / 工具 / 采样 / 灵感 / 资料库 |
 | **工坊** | 在 4 轨 × 8 步音序器里点格子、换预设（Boom Bap / House / Lo-fi）、调 BPM、启动实时合成 |
+| **睡眠定时** | 在底部电台条选择 15 / 30 / 60 分钟后暂停，随时可取消或调整 |
 | **我的收藏** | 收藏歌单、文章与资源；收藏数据只保存在当前浏览器 |
 | **搜索** | 点击放大镜或按 `/`，跨歌单、文章、资源即时检索 |
 
@@ -50,25 +53,34 @@ python -m http.server 8787
 node scripts/verify.mjs
 ```
 
-脚本会检查本地资源引用、JavaScript 语法、内容规模与 ID 唯一性，并确认项目没有引用任何外部音频文件。
+脚本会检查本地资源引用、JavaScript 语法、内容规模与 ID 唯一性、验收报告计数、站点地图/机器人协议/404 页，并确认项目没有引用任何外部音频文件。
 
 ## 验收
 
 验收报告公开在 [littlehuangduck.github.io/music-hub/acceptance.html](https://littlehuangduck.github.io/music-hub/acceptance.html)：
 
-- 对线上页面执行 **18 组浏览器功能场景**，全部通过
-- 实时交互：电台播放与切台、歌单详情、收藏持久化、工坊节拍、全站搜索、文章弹窗、资源筛选
+- 对线上页面执行 **23 组浏览器功能场景**，每组都有真实断言，全部通过
+- 实时交互：电台播放与切台、歌单详情、收藏持久化、工坊节拍、全站搜索与键盘导航、文章弹窗、资源筛选、复制歌单/深链、频道与音量记忆、睡眠定时
 - 两个视口：桌面 1440×1000、移动 390×844，均无横向溢出
 - **0 个 JavaScript 错误，0 个失败请求**
-- 附 8 张线上实拍截图、原始运行日志与可复现脚本
+- 附 9 张精选线上实拍截图（共生成 13 张）、原始运行日志、`acceptance/report.json` 与可复现脚本
 
 原始证据：[acceptance.html](acceptance.html) · [ACCEPTANCE.md](ACCEPTANCE.md) · [acceptance/report.json](acceptance/report.json) · [acceptance/live-run.log](acceptance/live-run.log)
+
+复现方式（需要 Node.js 22+ 与开启 CDP 9223 端口的 Edge/Chrome）：
+
+```bash
+node scripts/acceptance-live.mjs > acceptance/live-run.log
+node scripts/build-acceptance-report.mjs
+node scripts/verify.mjs
+```
 
 ## 项目结构
 
 ```text
 music-hub/
 ├─ index.html                # 单页应用骨架与全部视图
+├─ 404.html                  # 离线可用的唱片主题 404 页
 ├─ assets/
 │  ├─ styles.css             # 暖纸色编辑台 × 黑胶电台视觉系统
 │  ├─ data.js                # 歌单 / 文章 / 资源 / 电台文案
@@ -79,10 +91,13 @@ music-hub/
 ├─ scripts/
 │  ├─ serve.mjs              # 零依赖本地预览服务器
 │  ├─ verify.mjs             # 自检脚本
-│  └─ acceptance-live.mjs    # 线上浏览器验收脚本（CDP）
+│  ├─ acceptance-live.mjs    # 线上浏览器验收脚本（CDP，23 个断言场景）
+│  └─ build-acceptance-report.mjs # 从验收日志生成 report.json
 ├─ acceptance.html           # 公开验收报告页
-├─ acceptance/               # 验收截图、原始日志与 report.json
+├─ acceptance/               # 验收截图、原始日志、report.json
 ├─ .github/ISSUE_TEMPLATE/   # Issue 模板
+├─ robots.txt / sitemap.xml  # 搜索收录
+├─ CHANGELOG.md              # 版本记录
 ├─ preview.png               # README 首页截图
 └─ LICENSE                   # MIT
 ```
@@ -93,7 +108,8 @@ music-hub/
 - **音频引擎**：`assets/audio.js` 暴露 `window.MusicEngine`，包含 `toggleRadio`、`selectStation`、`startLab`、`stopLab`、`setLabPattern`、`setLabBpm`、`setVolume`、`subscribe`、`getLevels` 等方法。声音只在用户首次点击后创建 `AudioContext`。
 - **可视化**：底部电台条与 Hero 区的频谱柱来自实时 `AnalyserNode` 数据，而不是预设动画。
 - **响应式**：桌面端双栏 Hero，移动端单栏 + 抽屉菜单；已在 1440px 与 390px 视口做过交互与溢出测试。
-- **无障碍**：语义化标签、键盘可达按钮、`aria-pressed` 状态、`prefers-reduced-motion` 降级与跳过导航链接。
+- **无障碍**：语义化标签、键盘可达按钮、`aria-pressed` / `aria-expanded` 状态、搜索结果键盘导航、`prefers-reduced-motion` 降级与跳过导航链接。
+- **本地状态**：收藏保存在 `music-hub:saved:v2`，电台/音量/睡眠定时保存在 `music-hub:settings:v1`；不会上传到服务器。
 
 ## 内容与版权
 

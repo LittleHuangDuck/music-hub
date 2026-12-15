@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>音乐空间 Music Hub — 把耳朵借给下一首歌</title>
   <meta name="description" content="音乐空间是一个不追热点的音乐社区：6 张编辑歌单、5 篇长读、18 个精选资源，还有一间在浏览器里实时生成声音的电台和八步节拍工坊。">
-  <meta name="theme-color" content="#0c0b0a">
+<meta name="theme-color" content="#efe6d5">
   <meta property="og:title" content="音乐空间 Music Hub — 把耳朵借给下一首歌">
   <meta property="og:description" content="6 张编辑歌单、5 篇长读、18 个精选资源，一间实时生成的合成器电台，以及一个可以动手的八步节拍工坊。">
   <meta property="og:type" content="website">
@@ -338,7 +338,7 @@
     </div>
     <div class="container footer-bottom">
       <span>© 2026 音乐空间 Music Hub · 由 DeepSeek Harness × LittleHuangDuck 从零搭建</span>
-      <span>HTML / CSS / JS · 零依赖 · Web Audio API</span>
+      <span>v2.1.0 · HTML / CSS / JS · 零依赖 · Web Audio API</span>
     </div>
   </footer>
 
@@ -358,6 +358,19 @@
       <button type="button" class="dock-btn" data-dock-next aria-label="下一频道">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14l11-7L5 5z" fill="currentColor" stroke="none"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
       </button>
+      <div class="dock-sleep" id="sleepWrap">
+        <button type="button" class="dock-sleep-btn" id="sleepBtn" aria-haspopup="true" aria-expanded="false" aria-controls="sleepMenu" aria-label="设置睡眠定时">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span id="sleepLabel">定时</span>
+        </button>
+        <div class="sleep-menu" id="sleepMenu" role="menu" aria-label="睡眠定时选项" hidden>
+          <span class="sleep-title">SLEEP TIMER / 睡眠定时</span>
+          <button type="button" class="sleep-option" role="menuitemradio" aria-checked="false" data-sleep-minutes="15">15 分钟后暂停</button>
+          <button type="button" class="sleep-option" role="menuitemradio" aria-checked="false" data-sleep-minutes="30">30 分钟后暂停</button>
+          <button type="button" class="sleep-option" role="menuitemradio" aria-checked="false" data-sleep-minutes="60">60 分钟后暂停</button>
+          <button type="button" class="sleep-option sleep-option--off" role="menuitemradio" aria-checked="false" data-sleep-minutes="0">关闭定时</button>
+        </div>
+      </div>
     </div>
     <div class="dock-wave"><canvas id="dockViz" class="viz" data-bars="26" aria-hidden="true"></canvas></div>
     <div class="dock-volume">
@@ -384,7 +397,7 @@
         <input id="searchInput" type="search" placeholder="搜索歌单、文章、资源…" autocomplete="off" spellcheck="false">
       </div>
       <div class="search-results" id="searchResults"></div>
-      <div class="search-foot"><span><kbd>/</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+      <div class="search-foot"><span><kbd>/</kbd> 打开</span><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
     </div>
   </dialog>
 

@@ -35,6 +35,11 @@ const required = [
   "acceptance/report.json",
   "acceptance/live-run.log",
   "scripts/acceptance-live.mjs",
+  "scripts/build-acceptance-report.mjs",
+  "404.html",
+  "robots.txt",
+  "sitemap.xml",
+  "CHANGELOG.md",
 ];
 
 for (const file of required) {
@@ -42,7 +47,7 @@ for (const file of required) {
 }
 if (!failures.length) pass(`必需文件齐全（${required.length} 项）`);
 
-for (const file of ["assets/app.js", "assets/data.js", "assets/audio.js", "scripts/serve.mjs", "scripts/verify.mjs", "scripts/acceptance-live.mjs"]) {
+for (const file of ["assets/app.js", "assets/data.js", "assets/audio.js", "scripts/serve.mjs", "scripts/verify.mjs", "scripts/acceptance-live.mjs", "scripts/build-acceptance-report.mjs"]) {
   try {
     execFileSync(process.execPath, ["--check", path.join(root, file)], { stdio: "pipe" });
   } catch (error) {
@@ -69,11 +74,12 @@ for (const page of ["index.html", "acceptance.html"]) {
 try {
   const report = JSON.parse(read("acceptance/report.json"));
   const summary = report.summary || {};
-  if (report.result !== "PASS" || summary.scenarios !== 18 || summary.passed !== 18 || summary.failed !== 0 || summary.jsErrors !== 0 || summary.httpFailures !== 0) {
-    fail("acceptance/report.json 的验收结果不是预期的 18/18 PASS、0 错误");
+  if (report.result !== "PASS" || summary.scenarios !== 23 || summary.passed !== 23 || summary.failed !== 0 || summary.jsErrors !== 0 || summary.httpFailures !== 0) {
+    fail("acceptance/report.json 的验收结果不是预期的 23/23 PASS、0 错误");
   } else {
     pass(`验收报告：${summary.passed}/${summary.scenarios} PASS，JS 错误 ${summary.jsErrors}，网络失败 ${summary.httpFailures}`);
   }
+  if (report.version !== "2.1.0") fail(`验收报告版本不是 v2.1.0：${report.version}`);
 } catch (error) {
   fail(`acceptance/report.json 无法解析：${error.message}`);
 }
@@ -84,10 +90,10 @@ if (!liveResultLine) {
 } else {
   try {
     const liveResult = JSON.parse(liveResultLine.slice("ACCEPTANCE_RESULT ".length));
-    if (liveResult.ok !== true || liveResult.scenarios !== 18 || liveResult.jsErrors !== 0 || liveResult.httpFailures !== 0) {
-      fail("acceptance/live-run.log 的验收结果不是预期的 ok=true、18 场景、0 错误");
+    if (liveResult.ok !== true || liveResult.scenarios !== 23 || liveResult.passed !== 23 || liveResult.jsErrors !== 0 || liveResult.httpFailures !== 0) {
+      fail("acceptance/live-run.log 的验收结果不是预期的 ok=true、23/23 场景、0 错误");
     } else {
-      pass(`线上验收日志：${liveResult.scenarios}/18 场景，ok=${liveResult.ok}`);
+      pass(`线上验收日志：${liveResult.passed}/${liveResult.scenarios} 场景，ok=${liveResult.ok}`);
     }
   } catch (error) {
     fail(`acceptance/live-run.log 结尾行无法解析：${error.message}`);
@@ -131,6 +137,14 @@ for (const method of ["toggleRadio", "selectStation", "startLab", "stopLab", "se
 }
 if (/<audio\b|<video\b|\.(mp3|wav|ogg|m4a)["']/i.test(html + engine)) fail("项目应只靠 Web Audio 实时合成，不应包含音频文件引用");
 else pass("无外部音频文件，全部声音由 Web Audio 实时生成");
+
+for (const page of ["index.html", "acceptance.html"]) {
+  if (!read(page).includes("v2.1.0")) fail(`${page} 未标注当前版本 v2.1.0`);
+}
+if (!/User-agent:\s*\*/i.test(read("robots.txt")) || !read("robots.txt").includes("sitemap.xml")) fail("robots.txt 缺少规则或 sitemap 声明");
+if (!read("sitemap.xml").includes("https://littlehuangduck.github.io/music-hub/")) fail("sitemap.xml 未包含首页地址");
+if (!read("404.html").includes("/music-hub/")) fail("404.html 缺少回首页链接");
+pass("站点周边检查通过（机器人协议、站点地图、404 页、版本号）");
 
 if (failures.length) {
   console.error("Music Hub 自检未通过：");

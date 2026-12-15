@@ -24,6 +24,8 @@ node scripts/serve.mjs
 node scripts/verify.mjs
 ```
 
+若改动涉及用户可见交互，请同步更新 `scripts/acceptance-live.mjs` 中的断言，并在线上验收后运行 `node scripts/build-acceptance-report.mjs` 重新生成 `acceptance/report.json`。
+
 ## 添加内容
 
 ### 歌单
@@ -78,8 +80,9 @@ node scripts/verify.mjs
 
 1. 从 `main` 创建分支：`git checkout -b feat/your-change`
 2. 完成修改并运行 `node scripts/verify.mjs`
-3. 提交：`git commit -m "feat: 简短说明"`
-4. 推送并打开 Pull Request，描述改动内容并附上截图（如涉及界面变化）
+3. 如涉及交互变化，同步更新验收脚本并在部署后重新生成验收报告
+4. 提交：`git commit -m "feat: 简短说明"`
+5. 推送并打开 Pull Request，描述改动内容并附上截图（如涉及界面变化）
 
 对于小的错别字或链接修正，也可以直接开 Issue。
 

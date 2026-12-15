@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://littlehuangduck.github.io/music-hub/sitemap.xml
